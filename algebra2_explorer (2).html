@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homomorphisms, Isomorphism Theorems, p-Groups &amp; Sylow Explorer</title>
+<style>
+:root{--bg:#081a3b;--card:#0f2859;--bd:#2c4c8f;--fg:#ffffff;--mut:#b9cbee;--ac:#ffffff;--ac2:#8ec5ff;--hl:#18397a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+h1{font:700 26px/1.2 Georgia,serif;margin:0 0 4px}
+p.sub{margin:0 0 16px;color:var(--mut)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;padding:7px 12px;cursor:pointer}
+.tabs button.on,.go{background:var(--ac);border-color:var(--ac);color:#081a3b;font-weight:600}
+.chip{font-size:13px;padding:4px 10px;color:var(--ac2)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input,select{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:#06142e;color:var(--fg);min-width:0}
+h2{margin:6px 0 10px;font-size:18px}
+h3{margin:14px 0 6px;font-size:15px;color:var(--ac2)}
+.stat{display:inline-block;margin:2px 6px 2px 0;padding:3px 10px;border-radius:99px;background:var(--hl);border:1px solid var(--bd);font-size:13px}
+.good{border-color:#7ee0a6;color:#c9f7da}
+.bad{border-color:#ff9a9a;color:#ffd3d3}
+.scroll{overflow:auto;max-height:380px}
+table{border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--bd);padding:3px 8px;text-align:center;white-space:nowrap}
+th{background:var(--hl);position:sticky;top:0}
+td.id{background:var(--hl);font-weight:700}
+.err{color:#ffb4b4;font-weight:600}
+.mut{color:var(--mut);font-size:13px}
+.hide{display:none}
+code{background:var(--hl);padding:1px 5px;border-radius:4px}
+details{border:1px dashed var(--bd);border-radius:10px;padding:8px 12px;margin:0 0 12px;background:#0a2150}
+summary{cursor:pointer;color:var(--ac2);font-weight:600}
+details p,details li{margin:6px 0}
+.eq{font-family:Georgia,serif;font-size:16px;color:#fff;background:var(--hl);padding:6px 10px;border-radius:8px;display:inline-block;margin:4px 0}
+hr{border:0;border-top:1px solid var(--bd);margin:16px 0}
+pre{background:#06142e;border:1px solid var(--bd);border-radius:10px;padding:12px;overflow:auto;max-height:560px;margin:8px 0 0;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:4}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.seg button.on{background:var(--ac);border-color:var(--ac);color:#081a3b;font-weight:600}
+.ex p{margin:6px 0}
+</style></head><body><main>
+<h1>Algebra II Explorer</h1>
+<p class="sub">Homomorphisms · Isomorphism theorems · p-groups · Sylow theorems · Quotients &amp; lattice · Quiz · Formula sheet · Code · Book exercises</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" class="on" data-t="t1">1. Homomorphisms</button>
+<button role="tab" aria-selected="false" data-t="t2">2. Isomorphism theorems</button>
+<button role="tab" aria-selected="false" data-t="t3">3. p-groups</button>
+<button role="tab" aria-selected="false" data-t="t4">4. Sylow theorems</button>
+<button role="tab" aria-selected="false" data-t="t5">5. Quotients &amp; lattice</button>
+<button role="tab" aria-selected="false" data-t="t6">6. Quiz</button>
+<button role="tab" aria-selected="false" data-t="t7">7. Formula sheet</button>
+<button role="tab" aria-selected="false" data-t="t8">8. Computation</button>
+<button role="tab" aria-selected="false" data-t="t9">9. Code: Python &amp; Maple</button>
+<button role="tab" aria-selected="false" data-t="t10">10. Book exercises</button>
+</div>
+
+<!-- ================= TAB 1 ================= -->
+<section id="t1">
+<div class="card">
+<details open><summary>How homomorphisms work</summary>
+<p>A <b>homomorphism</b> is a map f : G → H with f(ab) = f(a)f(b) for all a, b. It respects the group operation.</p>
+<ul>
+<li><b>Kernel</b> ker f = {g : f(g) = e}. It is always a <i>normal</i> subgroup of G.</li>
+<li><b>Image</b> im f = {f(g)}. It is a subgroup of H.</li>
+<li>Elements with the same image form a <b>fibre</b>, and each fibre is a coset of the kernel.</li>
+<li><b>First Isomorphism Theorem:</b> <span class="eq">G / ker f ≅ im f</span>, so |G| = |ker f| · |im f|.</li>
+</ul>
+<p>When f is well defined, im f = ⟨k⟩ in Z<sub>n</sub>, so <span class="eq">|im f| = n / gcd(n, k)</span> and |ker f| = m / |im f|.</p>
+<p>For cyclic groups, f : Z<sub>m</sub> → Z<sub>n</sub>, x ↦ kx is well defined exactly when n divides m·k.</p>
+</details>
+<h2>Cyclic map Z<sub>m</sub> → Z<sub>n</sub>, x ↦ k·x</h2>
+<div class="row">
+<label>m = <input id="hm" type="number" value="12" min="2" max="200" style="width:80px"></label>
+<label>n = <input id="hn" type="number" value="18" min="1" max="200" style="width:80px"></label>
+<label>k = <input id="hk" type="number" value="3" min="0" max="1000" style="width:80px"></label>
+<button class="go" onclick="doHom()">Test map</button></div>
+<div class="row mut">Try:
+<button class="chip" onclick="setH(12,18,3)">Z12→Z18, k=3</button>
+<button class="chip" onclick="setH(12,18,2)">k=2 (not a hom)</button>
+<button class="chip" onclick="setH(6,6,5)">Z6→Z6, k=5 (isomorphism)</button>
+<button class="chip" onclick="setH(10,4,2)">Z10→Z4, k=2</button></div>
+<div id="o1"></div>
+</div>
+<div class="card">
+<h2>Sign map S<sub>n</sub> → {+1, −1}</h2>
+<div class="row"><label>n = <select id="sg"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label>
+<button class="go" onclick="doSign()">Show kernel &amp; fibres</button></div>
+<p class="mut">Sign is a homomorphism because sign(στ) = sign(σ)·sign(τ). Its kernel is A<sub>n</sub>, so S<sub>n</sub>/A<sub>n</sub> ≅ Z<sub>2</sub>.</p>
+<div id="o1b"></div>
+</div>
+<div class="card">
+<h2>Real-world problem: is this sliding puzzle solvable?</h2>
+<p class="mut">Each move swaps the blank with a neighbouring tile. That is a transposition of the positions, so it flips the sign of the permutation (the sign homomorphism above). It also moves the blank one square, which flips the parity of the blank&rsquo;s distance from its home corner. So the product sign(&sigma;) &middot; (&minus;1)<sup>blank distance</sup> never changes. It equals +1 for the solved board, and exactly half of all arrangements share that value (the kernel A<sub>n</sub> has index 2).</p>
+<div class="row"><select id="pzs" aria-label="Puzzle size" onchange="setPz(this.value,this.value==='3'?'1,2,3,4,5,6,8,7,0':'1,2,3,4,5,6,7,8,9,10,11,12,13,15,14,0')"><option value="3">8-puzzle (3×3)</option><option value="4" selected>15-puzzle (4×4)</option></select>
+<input id="pzv" aria-label="Board, row by row" value="1,2,3,4,5,6,7,8,9,10,11,12,13,15,14,0" style="flex:1;min-width:200px">
+<button class="go" onclick="doPuzzle()">Check</button></div>
+<p class="mut">Read the board row by row. Use 0 for the blank.</p>
+<div class="row mut">Try:
+<button class="chip" onclick="setPz(4,'1,2,3,4,5,6,7,8,9,10,11,12,13,15,14,0')">14 and 15 swapped</button>
+<button class="chip" onclick="setPz(4,'1,2,3,4,5,6,7,8,9,10,11,12,13,14,0,15')">one move from solved</button>
+<button class="chip" onclick="setPz(3,'1,2,3,4,5,6,8,7,0')">8-puzzle, 7 and 8 swapped</button></div>
+<div id="o1c"></div>
+</div>
+</section>
+
+<!-- ================= TAB 2 ================= -->
+<section id="t2" class="hide">
+<div class="card">
+<details open><summary>How the isomorphism theorems work</summary>
+<p>Here we use G = Z<sub>n</sub>. Its subgroups are ⟨d⟩ = multiples of d, one for each divisor d of n, and |⟨d⟩| = n/d.</p>
+<ul>
+<li><b>1st:</b> G/ker f ≅ im f (see tab 1).</li>
+<li><b>2nd (diamond):</b> H/(H∩K) ≅ (H+K)/K. In Z<sub>n</sub>: ⟨d₁⟩+⟨d₂⟩ = ⟨gcd⟩ and ⟨d₁⟩∩⟨d₂⟩ = ⟨lcm⟩.</li>
+<li><b>3rd:</b> if K ≤ H ≤ G (both normal), then <span class="eq">(G/K)/(H/K) ≅ G/H</span>.</li>
+<li><b>Correspondence:</b> subgroups of G/K match the subgroups of G that contain K.</li>
+</ul>
+</details>
+<div class="row">
+<label>n = <input id="in" type="number" value="36" min="2" max="500" style="width:80px"></label>
+<label>d₁ = <input id="id1" type="number" value="4" min="1" style="width:80px"></label>
+<label>d₂ = <input id="id2" type="number" value="6" min="1" style="width:80px"></label>
+<button class="go" onclick="doIso()">Check theorems</button></div>
+<p class="mut">d₁ and d₂ must divide n. H = ⟨d₁⟩, K = ⟨d₂⟩.</p>
+<div class="row mut">Try:
+<button class="chip" onclick="setI(36,4,6)">2nd theorem: d₁=4, d₂=6</button>
+<button class="chip" onclick="setI(36,4,12)">3rd theorem: d₁=4, d₂=12</button>
+<button class="chip" onclick="setI(60,6,10)">n=60, d₁=6, d₂=10</button></div>
+<div id="o2"></div>
+</div>
+<div class="card">
+<h2>Non-abelian example: S<sub>4</sub></h2>
+<p class="mut">Z<sub>n</sub> is abelian, so every subgroup is normal. Here normality matters. Let K = V<sub>4</sub> = {e, (12)(34), (13)(24), (14)(23)}, which is normal in S<sub>4</sub>.</p>
+<ul>
+<li><b>2nd:</b> take H = S<sub>3</sub> (permutations fixing 4). Then H ∩ K = {e} and HK = S<sub>4</sub>, so S<sub>3</sub> ≅ H/(H∩K) ≅ HK/K = S<sub>4</sub>/V<sub>4</sub>. Both have order 6.</li>
+<li><b>3rd:</b> K ≤ A<sub>4</sub> ≤ S<sub>4</sub>, all normal, so <span class="eq">(S<sub>4</sub>/V<sub>4</sub>)/(A<sub>4</sub>/V<sub>4</sub>) ≅ S<sub>4</sub>/A<sub>4</sub> ≅ Z<sub>2</sub></span>. Orders: 6 / 3 = 2.</li>
+</ul>
+</div>
+<div class="card">
+<h2>Real-world problem: when do two cycles line up? (Chinese Remainder Theorem)</h2>
+<p class="mut">Two schedules repeat every m and every n days. Find a day x with x ≡ a (mod m) and x ≡ b (mod n). Behind this is the map φ : Z<sub>mn</sub> → Z<sub>m</sub> × Z<sub>n</sub>, x ↦ (x mod m, x mod n), and the First Isomorphism Theorem.</p>
+<div class="row">
+<label>m = <input id="cm" type="number" value="4" min="2" max="100" style="width:70px"></label>
+<label>n = <input id="cn" type="number" value="9" min="2" max="100" style="width:70px"></label>
+<label>a = <input id="ca" type="number" value="3" min="0" style="width:70px"></label>
+<label>b = <input id="cb" type="number" value="5" min="0" style="width:70px"></label>
+<button class="go" onclick="doCRT()">Solve</button></div>
+<div class="row mut">Try:
+<button class="chip" onclick="setC(4,9,3,5)">gcd 1</button>
+<button class="chip" onclick="setC(4,6,1,3)">gcd 2, solvable</button>
+<button class="chip" onclick="setC(4,6,1,2)">gcd 2, no solution</button></div>
+<div id="o2c"></div>
+</div>
+</section>
+
+<!-- ================= TAB 3 ================= -->
+<section id="t3" class="hide">
+<div class="card">
+<details open><summary>How p-groups work</summary>
+<p>A <b>p-group</b> is a group whose order is a power of a prime p. The key tool is the <b>class equation</b>:</p>
+<p><span class="eq">|G| = |Z(G)| + Σ [G : C(x)]</span></p>
+<p>The sum runs over one element x from each non-central conjugacy class. Each class size divides |G|, so in a p-group every non-central class has size divisible by p. Hence <b>p divides |Z(G)|</b>, so the centre of a p-group is never trivial. Consequences: p-groups are nilpotent (so solvable), every group of order p² is abelian, and a group of order p<sup>n</sup> has a normal subgroup of every order p<sup>k</sup>, 0 ≤ k ≤ n.</p>
+</details>
+<div class="row">
+<select id="g3t" aria-label="Group family"><option value="dn">Dihedral Dₙ (order 2n, 3 ≤ n ≤ 30)</option><option value="sn">Symmetric Sₙ (n ≤ 5)</option><option value="an">Alternating Aₙ (3–5)</option><option value="q8">Quaternion Q8</option><option value="ab">Abelian (type 2,6 for Z2×Z6)</option></select>
+<input id="g3p" aria-label="Group parameter" value="4" style="width:120px">
+<label>prime p = <input id="p3" type="number" value="2" min="2" style="width:70px"></label>
+<button class="go" onclick="doP()">Analyse</button></div>
+<div class="row mut">Try:
+<button class="chip" onclick="pre3('dn','4',2)">D4 (order 8)</button>
+<button class="chip" onclick="pre3('q8','1',2)">Q8</button>
+<button class="chip" onclick="pre3('dn','8',2)">D8 (order 16)</button>
+<button class="chip" onclick="pre3('ab','3,3',3)">Z3×Z3</button>
+<button class="chip" onclick="pre3('sn','3',2)">S3 (not a p-group)</button></div>
+<div id="o3"></div>
+</div>
+<div class="card">
+<h2>Real-world problem: counting necklaces and bracelets (Burnside's lemma)</h2>
+<p class="mut">How many genuinely different necklaces can you make with n beads in c colours? The same count applies to ring molecules with n positions and c kinds of substituent. Rotations give the group C<sub>n</sub>; adding reflections gives D<sub>n</sub>. Burnside: number of orbits = (1/|G|) · Σ fix(g), and fix(g) = c<sup>(number of cycles of g)</sup>.</p>
+<div class="row">
+<label>beads n = <input id="bn" type="number" value="6" min="3" max="12" style="width:70px"></label>
+<label>colours c = <input id="bc" type="number" value="2" min="1" max="6" style="width:70px"></label>
+<select id="br" aria-label="Rotations only or with reflections"><option value="c">Rotations only (necklace)</option><option value="d">Rotations + reflections (bracelet)</option></select>
+<button class="go" onclick="doBurn()">Count</button></div>
+<div class="row mut">Try:
+<button class="chip" onclick="setB(6,2,'c')">6 beads, 2 colours, necklace</button>
+<button class="chip" onclick="setB(6,2,'d')">same, bracelet</button>
+<button class="chip" onclick="setB(4,3,'c')">4 beads, 3 colours</button></div>
+<div id="o3c"></div>
+</div>
+</section>
+
+<!-- ================= TAB 4 ================= -->
+<section id="t4" class="hide">
+<div class="card">
+<details open><summary>How Sylow theorems work</summary>
+<p>Let |G| = p<sup>a</sup>·m with p ∤ m. A <b>Sylow p-subgroup</b> has order p<sup>a</sup>. Let n<sub>p</sub> be their number.</p>
+<ul>
+<li><b>Sylow 1 (existence):</b> a Sylow p-subgroup exists. In fact G has a subgroup of every order p<sup>i</sup> dividing |G|.</li>
+<li><b>Sylow 2 (conjugacy):</b> all Sylow p-subgroups are conjugate, and every p-subgroup lies inside some Sylow p-subgroup.</li>
+<li><b>Sylow 3 (counting):</b> <span class="eq">n_p ≡ 1 (mod p)</span> and <span class="eq">n_p | m</span>.</li>
+<li><b>Also:</b> n<sub>p</sub> = [G : N<sub>G</sub>(P)].</li>
+</ul>
+<p>If n<sub>p</sub> = 1, the Sylow subgroup P is normal. If also 1 &lt; |P| &lt; |G| (that is, m &gt; 1), then G is not simple.</p>
+</details>
+<h2>A. Which n<sub>p</sub> are possible for a given order?</h2>
+<div class="row"><label>|G| = <input id="sn4" type="text" inputmode="numeric" value="30" style="width:240px"></label>
+<button class="go" onclick="doSyCalc()">Compute</button>
+<button class="chip" onclick="setS(30)">30</button><button class="chip" onclick="setS(12)">12</button><button class="chip" onclick="setS(56)">56</button><button class="chip" onclick="setS(15)">15 (cyclic only)</button></div>
+<div id="o4a"></div>
+<hr>
+<h2>B. Count the Sylow subgroups of a real group</h2>
+<div class="row">
+<select id="g4t" aria-label="Group family"><option value="sn">Symmetric Sₙ (n ≤ 4)</option><option value="an">Alternating Aₙ (3–5)</option><option value="dn">Dihedral Dₙ (order 2n, 3 ≤ n ≤ 30)</option><option value="q8">Quaternion Q8</option><option value="ab">Abelian (type 2,6 for Z2×Z6)</option></select>
+<input id="g4p" aria-label="Group parameter" value="4" style="width:120px">
+<button class="go" onclick="doSyGroup()">Find Sylow subgroups</button></div>
+<div class="row mut">Try:
+<button class="chip" onclick="pre4('sn','3')">S3</button>
+<button class="chip" onclick="pre4('sn','4')">S4</button>
+<button class="chip" onclick="pre4('an','4')">A4</button>
+<button class="chip" onclick="pre4('an','5')">A5</button>
+<button class="chip" onclick="pre4('dn','6')">D6</button></div>
+<p class="mut">Group order must be at most 60 for the subgroup search.</p>
+<div id="o4b"></div>
+</div>
+<div class="card">
+<h2>Real-world problem: Diffie–Hellman key exchange and the Pohlig–Hellman attack</h2>
+<p class="mut">Two people agree on a secret key over a public channel using the cyclic group Z<sub>p</sub>* of order p − 1. An attacker who sees g<sup>a</sup> can recover a by solving the problem separately in each Sylow subgroup and combining with CRT. This is why p − 1 should have a large prime factor.</p>
+<div class="row">
+<label>prime p = <input id="dp" type="number" value="101" min="5" max="9973" style="width:80px"></label>
+<label>g = <input id="dg" type="number" value="2" min="2" style="width:70px"></label>
+<label>a = <input id="da" type="number" value="37" min="1" style="width:70px"></label>
+<label>b = <input id="db" type="number" value="58" min="1" style="width:70px"></label>
+<button class="go" onclick="doDH()">Run</button></div>
+<div class="row mut">Try:
+<button class="chip" onclick="setD(101,2,37,58)">p = 101</button>
+<button class="chip" onclick="setD(211,2,100,77)">p = 211</button>
+<button class="chip" onclick="setD(107,2,50,31)">p = 107 (p − 1 = 2 · 53)</button></div>
+<div id="o4c"></div>
+</div>
+</section>
+
+<!-- ================= TAB 5 ================= -->
+<section id="t5" class="hide">
+<div class="card">
+<details open><summary>How this tab works</summary>
+<p>Pick a group of order at most 60. The explorer finds <b>all subgroups</b>, draws the <b>subgroup lattice</b> (Hasse diagram), and lets you build any <b>quotient group</b> G/N.</p>
+<ul>
+<li>In the lattice, a line joins a subgroup to a subgroup that contains it with nothing in between. Larger subgroups are higher up. <b>Filled</b> circles are normal subgroups, <b>hollow</b> circles are not. The number inside is the order. Hover for the elements.</li>
+<li>G/N exists only when N is normal. If you choose a non-normal subgroup, you get a counterexample instead.</li>
+</ul>
+</details>
+<div class="row">
+<select id="g5t" aria-label="Group family"><option value="sn">Symmetric Sₙ (n ≤ 4)</option><option value="an">Alternating Aₙ (3–5)</option><option value="dn">Dihedral Dₙ (order 2n, 3 ≤ n ≤ 30)</option><option value="q8">Quaternion Q8</option><option value="ab">Abelian (type 2,6 for Z2×Z6)</option></select>
+<input id="g5p" aria-label="Group parameter" value="4" style="width:120px">
+<button class="go" onclick="doLoad5()">Load group</button></div>
+<div class="row mut">Try:
+<button class="chip" onclick="pre5('sn','4')">S4</button>
+<button class="chip" onclick="pre5('dn','4')">D4</button>
+<button class="chip" onclick="pre5('q8','1')">Q8</button>
+<button class="chip" onclick="pre5('an','4')">A4</button>
+<button class="chip" onclick="pre5('an','5')">A5</button>
+<button class="chip" onclick="pre5('ab','2,6')">Z2×Z6</button></div>
+<div id="o5"></div>
+</div>
+<div class="card">
+<h2>Quotient group calculator</h2>
+<div class="row"><select id="qn" aria-label="Choose normal subgroup N" style="max-width:100%"></select>
+<button class="go" onclick="doQuo()">Compute G/N</button></div>
+<div id="o5q"></div>
+</div>
+</section>
+
+<!-- ================= TAB 6 ================= -->
+<section id="t6" class="hide">
+<div class="card">
+<h2>Quiz</h2>
+<p class="mut">Random questions on homomorphisms, Sylow counting, the Chinese Remainder Theorem and theory. Each answer comes with an explanation.</p>
+<div class="row"><button class="go" onclick="newQ()">New question</button><span id="qs" class="stat" aria-live="polite">Score: 0 / 0</span></div>
+<p id="qq"></p>
+<div id="qo" class="row"></div>
+<div id="qf" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- ================= TAB 7 ================= -->
+<section id="t7" class="hide">
+<div class="card">
+<h2>Formula sheet</h2>
+<details open><summary>Homomorphisms</summary>
+<ul>
+<li>f(ab) = f(a)f(b); f(e) = e; f(a⁻¹) = f(a)⁻¹.</li>
+<li>ker f ⊴ G and im f ≤ H. f is injective ⇔ ker f = {e}.</li>
+<li>Fibres of f are the cosets of ker f. The order of f(g) divides the order of g.</li>
+<li><span class="eq">|G| = |ker f| · |im f|</span></li>
+<li>Z<sub>m</sub> → Z<sub>n</sub>, x ↦ kx is well defined ⇔ n | mk. Then <span class="eq">|im f| = n / gcd(n, k)</span>.</li>
+<li>sign : S<sub>n</sub> → {±1} has kernel A<sub>n</sub>, so S<sub>n</sub>/A<sub>n</sub> ≅ Z<sub>2</sub>.</li>
+</ul></details>
+<details><summary>Isomorphism theorems</summary>
+<ul>
+<li><b>1st:</b> <span class="eq">G/ker f ≅ im f</span></li>
+<li><b>2nd:</b> <span class="eq">H/(H∩K) ≅ HK/K</span> (K normal). In Z<sub>n</sub>: ⟨d₁⟩ + ⟨d₂⟩ = ⟨gcd⟩, ⟨d₁⟩ ∩ ⟨d₂⟩ = ⟨lcm⟩.</li>
+<li><b>3rd:</b> <span class="eq">(G/K)/(H/K) ≅ G/H</span> for K ≤ H, both normal in G.</li>
+<li><b>Correspondence:</b> subgroups of G/K ↔ subgroups of G containing K; normal ↔ normal.</li>
+<li><b>CRT:</b> Z<sub>mn</sub> ≅ Z<sub>m</sub> × Z<sub>n</sub> ⇔ gcd(m, n) = 1.</li>
+<li>A subgroup of index 2 is always normal. Lagrange: |H| divides |G|.</li>
+</ul></details>
+<details><summary>p-groups</summary>
+<ul>
+<li>Class equation: <span class="eq">|G| = |Z(G)| + Σ [G : C(x)]</span>.</li>
+<li>A non-trivial p-group has a non-trivial centre. Every group of order p² is abelian.</li>
+<li>If G/Z(G) is cyclic, then G is abelian.</li>
+<li>A group of order p<sup>n</sup> has a normal subgroup of every order p<sup>k</sup>, 0 ≤ k ≤ n.</li>
+<li>Abelian groups of order p<sup>k</sup> correspond to partitions of k.</li>
+<li>Burnside: <span class="eq">#orbits = (1/|G|) Σ fix(g)</span>. If a p-group acts on X, then |X| ≡ |X<sup>G</sup>| (mod p).</li>
+</ul></details>
+<details><summary>Sylow theorems</summary>
+<ul>
+<li>|G| = p<sup>a</sup> · m with p ∤ m. Sylow p-subgroups have order p<sup>a</sup> and exist.</li>
+<li>All Sylow p-subgroups are conjugate, and every p-subgroup lies in one of them.</li>
+<li><span class="eq">n<sub>p</sub> ≡ 1 (mod p)</span>, <span class="eq">n<sub>p</sub> | m</span>, <span class="eq">n<sub>p</sub> = [G : N<sub>G</sub>(P)]</span>.</li>
+<li>n<sub>p</sub> = 1 ⇔ P is normal.</li>
+<li><b>Cauchy:</b> if a prime p divides |G|, then G has an element of order p.</li>
+<li>Non-simplicity tricks: force a normal Sylow subgroup, count elements of prime order (the leftover elements may fill exactly one Sylow subgroup), or use the action on Sylow subgroups.</li>
+<li><b>Index argument:</b> if G is simple and n<sub>p</sub> = k &gt; 1, then G embeds in A<sub>k</sub>, so |G| divides k!/2.</li>
+</ul></details>
+<details><summary>Small groups worth knowing</summary>
+<ul>
+<li>|G| = p: cyclic. |G| = p²: Z<sub>p²</sub> or Z<sub>p</sub> × Z<sub>p</sub>.</li>
+<li>|G| = pq with p &lt; q: if p ∤ q − 1, then G is cyclic. Otherwise G is cyclic or non-abelian (for example S<sub>3</sub> for 6, D<sub>7</sub> for 14).</li>
+<li>|G| = 2p (p odd): Z<sub>2p</sub> or D<sub>p</sub>.</li>
+<li>|G| = 12: Z<sub>12</sub>, Z<sub>2</sub> × Z<sub>6</sub>, A<sub>4</sub>, D<sub>6</sub>, Z<sub>3</sub> ⋊ Z<sub>4</sub>.</li>
+<li>|G| = 8: Z<sub>8</sub>, Z<sub>4</sub> × Z<sub>2</sub>, Z<sub>2</sub><sup>3</sup>, D<sub>4</sub>, Q<sub>8</sub>.</li>
+<li>A<sub>5</sub> is the smallest non-abelian simple group (order 60).</li>
+<li>Convention: D<sub>n</sub> is the dihedral group of order 2n (symmetries of a regular n-gon).</li>
+</ul></details>
+</div>
+</section>
+
+<!-- ================= TAB 8 ================= -->
+<section id="t8" class="hide">
+<div class="card">
+<h2>Count and list all homomorphisms Z<sub>m</sub> → Z<sub>n</sub></h2>
+<div class="row">
+<label>m = <input id="hzm" type="number" value="12" min="1" style="width:90px"></label>
+<label>n = <input id="hzn" type="number" value="18" min="1" style="width:90px"></label>
+<button class="go" onclick="doHomZ()">Compute</button></div>
+<div class="row mut">Try: <button class="chip" onclick="setHZ(12,18)">12 → 18</button><button class="chip" onclick="setHZ(6,6)">6 → 6</button><button class="chip" onclick="setHZ(5,7)">5 → 7</button><button class="chip" onclick="setHZ(8,12)">8 → 12</button></div>
+<div id="o8a"></div>
+</div>
+<div class="card">
+<h2>All homomorphisms between finite abelian groups</h2>
+<p class="mut">Write each group as a product of cyclic groups, for example 2,4 means Z<sub>2</sub> × Z<sub>4</sub> (up to 4 factors, each of order at most 1000).</p>
+<div class="row">
+<label>A = <input id="hA" value="2,4" style="width:120px"></label>
+<label>B = <input id="hB" value="4,6" style="width:120px"></label>
+<button class="go" onclick="doAb()">Compute</button></div>
+<div class="row mut">Try: <button class="chip" onclick="setAb('2,4','4,6')">Z2×Z4 → Z4×Z6</button><button class="chip" onclick="setAb('2,2','2,2')">Z2×Z2 → Z2×Z2</button><button class="chip" onclick="setAb('4','2,2')">Z4 → Z2×Z2</button><button class="chip" onclick="setAb('3,3','9')">Z3×Z3 → Z9</button></div>
+<div id="o8b"></div>
+</div>
+<div class="card">
+<h2>Ring homomorphisms</h2>
+<p class="mut">Rings here are Z<sub>m</sub> or products Z<sub>m1</sub> × Z<sub>m2</sub> × … (up to 4 factors, each of order at most 1000). Both "any ring homomorphism" and "unital" (f(1) = 1) are counted.</p>
+<div class="row">
+<label>R = <input id="rA" value="12" style="width:120px"></label>
+<label>S = <input id="rB" value="18" style="width:120px"></label>
+<button class="go" onclick="doRing()">Compute</button></div>
+<div class="row mut">Try: <button class="chip" onclick="setRg('12','18')">Z12 → Z18</button><button class="chip" onclick="setRg('12','6')">Z12 → Z6</button><button class="chip" onclick="setRg('6','2,3')">Z6 → Z2×Z3</button><button class="chip" onclick="setRg('2,3','6')">Z2×Z3 → Z6</button></div>
+<div id="o8c"></div>
+</div>
+</section>
+
+<!-- ================= TAB 9 ================= -->
+<section id="t9" class="hide">
+<div class="card">
+<details open><summary>How to use this tab</summary>
+<p>Choose a topic and a language, then copy the code. Each topic has a Python version and a Maple version that do the same computations as the tabs above: homomorphisms and kernels, the three isomorphism theorems, p-groups and the class equation, and Sylow counting.</p>
+<ul>
+<li><b>Python:</b> the pure-Python parts need nothing. The group examples use SymPy (<code>pip install sympy</code>). These snippets were run, and the output is pasted at the bottom of each one.</li>
+<li><b>Maple:</b> the snippets use the <code>GroupTheory</code> package. They were not run when this page was built, so if a command name differs in your Maple version, check <code>?GroupTheory</code>.</li>
+</ul>
+</details>
+<div class="seg" id="ct" role="group" aria-label="Topic"></div>
+<div class="seg" id="cl" role="group" aria-label="Language"></div>
+<div class="row"><button class="go" onclick="copyCode()">Copy code</button><span id="copyres" class="mut" aria-live="polite"></span></div>
+<pre id="codebox" tabindex="0" aria-label="Code listing"></pre>
+</div>
+</section>
+
+<!-- ================= TAB 10 ================= -->
+<section id="t10" class="hide">
+<div class="card">
+<details open><summary>About these exercises</summary>
+<p><b>Book:</b> John B. Fraleigh and Neal Brand (historical notes by Victor Katz), <i>A First Course in Abstract Algebra</i>, 8th edition, Pearson, 2021. The exercises below come from it, on the four topics of this explorer: Sections 8 and 12 (homomorphisms), 12, 13 and 16 (isomorphism theorems), 14, 17 and 18 (p-groups) and 17 (Sylow theorems). Each one is labelled with its section and exercise number.</p>
+<p class="mut">The statements here are short paraphrases written for this page, not the book&rsquo;s wording, so check the book for the exact statement. The hints are not from the book. Buttons marked &ldquo;Try it&rdquo; open the matching tool with the numbers filled in.</p>
+<p class="mut">Page numbers match the 8th-edition PDF (printed page = PDF page &minus; 18). A different edition or file may be offset.</p>
+</details>
+<div class="seg" id="ext" role="group" aria-label="Topic filter"></div>
+<div class="seg" id="exk" role="group" aria-label="Kind filter"></div>
+<div class="row"><span id="excount" class="stat"></span><span id="exdone" class="stat" aria-live="polite"></span></div>
+</div>
+<div id="exlist"></div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const gcd=(a,b)=>b?gcd(b,a%b):a, lcm=(a,b)=>a/gcd(a,b)*b;
+const zn=n=>"Z<sub>"+n+"</sub>";
+function factor(n){const f=[];for(let p=2;p*p<=n;p++){let e=0;while(n%p==0){n/=p;e++}if(e)f.push([p,e])}if(n>1)f.push([n,1]);return f}
+function parts(n,m=n){if(n==0)return[[]];const o=[];for(let k=Math.min(n,m);k>=1;k--)for(const r of parts(n-k,k))o.push([k,...r]);return o}
+const divisors=n=>{const d=[];for(let i=1;i<=n;i++)if(n%i==0)d.push(i);return d};
+const st=(t,c)=>'<span class="stat '+(c||'')+'">'+t+'</span>';
+const list=(a,max=40)=>a.length>max?a.slice(0,max).join(", ")+" …":a.join(", ");
+
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".tabs button").forEach(x=>{x.classList.toggle("on",x==b);x.setAttribute("aria-selected",x==b)});
+ ["t1","t2","t3","t4","t5","t6","t7","t8","t9","t10"].forEach(t=>$(t).classList.toggle("hide",t!=b.dataset.t));});
+
+document.querySelectorAll("input").forEach(i=>i.addEventListener("keydown",e=>{if(e.key=="Enter"){const g=i.closest(".row").querySelector(".go");if(g)g.click()}}));
+
+/* ---------- group builder ---------- */
+function mk(name,els,mul,lab,key,kind,extra){
+ const idx=new Map(els.map((e,i)=>[key(e),i]));
+ const T=els.map(a=>els.map(b=>idx.get(key(mul(a,b)))));
+ return{name,els,lab,T,kind,extra}}
+const cyc=p=>{const seen=[],c=[];for(let i=0;i<p.length;i++){if(seen[i])continue;const cy=[];let j=i;while(!seen[j]){seen[j]=1;cy.push(j);j=p[j]}c.push(cy)}return c};
+const cycStr=p=>{const c=cyc(p).filter(x=>x.length>1);return c.length?c.map(x=>"("+x.map(y=>y+1).join(" ")+")").join(""):"e"};
+const signOf=p=>((p.length-cyc(p).length)%2?-1:1);
+function permsOf(n){if(n==1)return[[0]];const o=[];for(const p of permsOf(n-1))for(let i=0;i<=n-1;i++){const q=p.slice();q.splice(i,0,n-1);o.push(q)}return o}
+const QT=[[[1,0],[1,1],[1,2],[1,3]],[[1,1],[-1,0],[1,3],[-1,2]],[[1,2],[-1,3],[-1,0],[1,1]],[[1,3],[1,2],[-1,1],[-1,0]]];
+function buildG(t,v){
+ if(t=="ab"){
+  const ns=v.split(/[\s,×x]+/).filter(Boolean).map(Number);
+  if(!ns.length||ns.some(k=>!Number.isInteger(k)||k<1))throw"Enter positive integers like 2,6.";
+  if(ns.reduce((a,b)=>a*b,1)>500)throw"Total order must be at most 500.";
+  let els=[[]];for(const k of ns){const nx=[];for(const e of els)for(let a=0;a<k;a++)nx.push([...e,a]);els=nx}
+  return mk(ns.map(zn).join(" × "),els,(a,b)=>a.map((x,i)=>(x+b[i])%ns[i]),e=>"("+e.join(",")+")",e=>e.join(),"ab")}
+ if(t=="sn"||t=="an"){
+  const n=+v,lo=t=="an"?3:1;if(!Number.isInteger(n)||n<lo||n>5)throw"n must be an integer from "+lo+" to 5.";
+  let els=permsOf(n);if(t=="an")els=els.filter(p=>signOf(p)==1);
+  return mk((t=="an"?"A":"S")+"<sub>"+n+"</sub>",els,(a,b)=>b.map(x=>a[x]),cycStr,e=>e.join(),t)}
+ if(t=="q8"){
+  const els=[];for(const s of[1,-1])for(let u=0;u<4;u++)els.push([s,u]);
+  return mk("Q<sub>8</sub>",els,(a,b)=>{const[t2,r]=QT[a[1]][b[1]];return[a[0]*b[0]*t2,r]},e=>(e[0]<0?"−":"")+["1","i","j","k"][e[1]],e=>e.join(),"q8")}
+ const n=+v;if(!Number.isInteger(n)||n<3||n>30)throw"n must be an integer from 3 to 30.";
+ const els=[];for(let f=0;f<2;f++)for(let k=0;k<n;k++)els.push([k,f]);
+ const lab=e=>{const r=e[0]==0?"":(e[0]==1?"r":"r^"+e[0]);return e[1]?(r?r+"s":"s"):(r||"e")};
+ return mk("D<sub>"+n+"</sub>",els,(a,b)=>[(a[0]+(a[1]?-b[0]:b[0])+n*2)%n,a[1]^b[1]],lab,e=>e.join(),"dn",n)}
+
+function analyse(G){
+ const N=G.els.length,T=G.T;
+ const id=[...Array(N).keys()].find(i=>T[i].every((x,j)=>x==j));
+ const inv=i=>T[i].findIndex(x=>x==id);
+ const invs=G.els.map((_,i)=>inv(i));
+ const ord=i=>{let k=1,c=i;while(c!=id){c=T[c][i];k++}return k};
+ const orders=G.els.map((_,i)=>ord(i));
+ const centre=G.els.map((_,i)=>i).filter(i=>T[i].every((x,j)=>x==T[j][i]));
+ const seen=Array(N).fill(false),classes=[];
+ for(let x=0;x<N;x++){if(seen[x])continue;const c=new Set();for(let g=0;g<N;g++)c.add(T[T[g][x]][invs[g]]);c.forEach(y=>seen[y]=true);classes.push([...c].sort((a,b)=>a-b))}
+ return{N,T,id,invs,orders,centre,classes}}
+const names=(G,a)=>a.map(i=>G.lab(G.els[i])).join(", ");
+
+/* ---------- Tab 1 ---------- */
+function setH(m,n,k){$("hm").value=m;$("hn").value=n;$("hk").value=k;doHom()}
+function doHom(){
+ const m=+$("hm").value,n=+$("hn").value,k=+$("hk").value,o=$("o1");
+ if(![m,n,k].every(Number.isInteger)||m<2||n<1||m>200||n>200||k<0||k>1000){o.innerHTML='<p class="err">Use integers: m from 2 to 200, n from 1 to 200 and k from 0 to 1000.</p>';return}
+ const f=x=>(k*x)%n;let bad=null;
+ for(let a=0;a<m&&!bad;a++)for(let b=0;b<m;b++)if(f((a+b)%m)!==(f(a)+f(b))%n){bad=[a,b];break}
+ const ruleOK=(m*k)%n==0;
+ let s='<p>'+st("f : "+zn(m)+" → "+zn(n)+", f(x) = "+k+"x mod "+n)
+  +st(bad?"NOT a homomorphism":"homomorphism ✓",bad?"bad":"good")+st("n | m·k ? "+(ruleOK?"yes":"no")+" ("+(m*k)+" mod "+n+" = "+((m*k)%n)+")")+'</p>';
+ if(bad){const[a,b]=bad;
+  s+='<p class="mut">Counterexample: f('+a+" + "+b+") = f("+((a+b)%m)+") = "+f((a+b)%m)+", but f("+a+") + f("+b+") = "+f(a)+" + "+f(b)+" = "+((f(a)+f(b))%n)+".<br>The rule is that kx must give the same result whenever x changes by m, which needs n | m·k.</p>";
+  o.innerHTML=s;return}
+ const X=[...Array(m).keys()],ker=X.filter(x=>f(x)==0);
+ const img=[...new Set(X.map(f))].sort((a,b)=>a-b);
+ const fib=new Map();X.forEach(x=>{const y=f(x);if(!fib.has(y))fib.set(y,[]);fib.get(y).push(x)});
+ const inj=ker.length==1,sur=img.length==n;
+ s+='<p>'+st("ker f = {"+list(ker)+"}  (order "+ker.length+")")+st("im f = {"+list(img)+"}  (order "+img.length+")")+'</p>'
+ +'<p>'+st("|im f| = n / gcd(n, k) = "+n+" / "+gcd(n,k)+" = "+(n/gcd(n,k)),n/gcd(n,k)==img.length?"good":"bad")+st(inj?"injective":"not injective")+st(sur?"surjective":"not surjective")+st(inj&&sur?"isomorphism":"not an isomorphism",inj&&sur?"good":"")+'</p>'
+ +'<h3>First Isomorphism Theorem check</h3><p><span class="eq">|G| / |ker f| = '+m+" / "+ker.length+" = "+(m/ker.length)+" = |im f| = "+img.length+(m/ker.length==img.length?" ✓":" ✗")+'</span></p>'
+ +'<p class="mut">G/ker f has '+(m/ker.length)+' cosets; each coset is sent to exactly one element of the image, which gives the isomorphism G/ker f ≅ im f (≅ '+zn(img.length)+').</p>'
+ +'<h3>Fibres (cosets of the kernel)</h3><div class="scroll"><table><tr><th>f(x)</th><th>fibre f⁻¹(y) = x + ker</th><th>size</th></tr>'
+ +[...fib.entries()].sort((a,b)=>a[0]-b[0]).map(([y,xs])=>"<tr><td>"+y+"</td><td style='white-space:normal'>{"+list(xs,30)+"}</td><td>"+xs.length+"</td></tr>").join("")+"</table></div>";
+ o.innerHTML=s}
+function doSign(){
+ const G=buildG("sn",$("sg").value),A=analyse(G),o=$("o1b");
+ const ev=[],od=[];G.els.forEach((e,i)=>(signOf(e)>0?ev:od).push(i));
+ o.innerHTML='<p>'+st(G.name+" has "+A.N+" elements")+st("ker = A<sub>n</sub>, order "+ev.length,"good")+st("im = {+1, −1}, order 2")+st(A.N+" / "+ev.length+" = 2 ✓","good")+'</p>'
+  +'<h3>Fibre over +1 (the kernel, even permutations)</h3><p>'+names(G,ev)+'</p><h3>Fibre over −1 (odd permutations, the other coset)</h3><p>'+names(G,od)+'</p>'
+  +'<p class="mut">The kernel is normal, and S<sub>n</sub>/A<sub>n</sub> ≅ Z<sub>2</sub>.</p>'}
+
+/* ---------- Tab 2 ---------- */
+function setI(n,a,b){$("in").value=n;$("id1").value=a;$("id2").value=b;doIso()}
+function sub(n,d){const s=[];for(let x=0;x<n;x+=d)s.push(x);return s}
+function doIso(){
+ const n=+$("in").value,d1=+$("id1").value,d2=+$("id2").value,o=$("o2");
+ if(![n,d1,d2].every(Number.isInteger)||n<2||n>500||d1<1||d2<1||n%d1||n%d2){o.innerHTML='<p class="err">Use integers with 2 ≤ n ≤ 500, where d₁ and d₂ both divide n.</p>';return}
+ const H=sub(n,d1),K=sub(n,d2),g=gcd(d1,d2),l=lcm(d1,d2);
+ const HK=sub(n,g),HiK=sub(n,l);
+ const sumSet=new Set();H.forEach(a=>K.forEach(b=>sumSet.add((a+b)%n)));
+ const interSet=H.filter(x=>x%d2==0);
+ const okSum=sumSet.size==HK.length&&[...sumSet].every(x=>x%g==0);
+ const okInt=interSet.length==HiK.length;
+ let s='<h3>Subgroups</h3><p>'+st("H = ⟨"+d1+"⟩, order "+H.length)+st("K = ⟨"+d2+"⟩, order "+K.length)+'</p>'
+ +'<h2>Second (diamond) theorem</h2>'
+ +'<p>'+st("H + K = ⟨"+g+"⟩ (gcd), order "+HK.length+(okSum?" ✓":""))+st("H ∩ K = ⟨"+l+"⟩ (lcm), order "+HiK.length+(okInt?" ✓":""))+'</p>'
+ +'<p class="mut">H + K = {'+list(HK,30)+'} &nbsp;·&nbsp; H ∩ K = {'+list(HiK,30)+'}</p>'
+ +'<p><span class="eq">|H/(H∩K)| = '+H.length+" / "+HiK.length+" = "+(H.length/HiK.length)+" &nbsp; | &nbsp; |(H+K)/K| = "+HK.length+" / "+K.length+" = "+(HK.length/K.length)+'</span></p>'
+ +'<p>'+st("H/(H∩K) ≅ (H+K)/K ≅ "+zn(H.length/HiK.length),H.length/HiK.length==HK.length/K.length?"good":"bad")+st("|H|·|K| = "+(H.length*K.length)+" = |H+K|·|H∩K| = "+(HK.length*HiK.length))+'</p>'
+ +'<h2>Third theorem</h2>';
+ if(d2%d1==0){
+  s+='<p>Here K = ⟨'+d2+'⟩ ≤ H = ⟨'+d1+'⟩ (because '+d1+' | '+d2+').</p>'
+  +'<p>'+st("|G/K| = "+d2)+st("|H/K| = "+(d2/d1))+st("|(G/K)/(H/K)| = "+d2+" / "+(d2/d1)+" = "+d1,"good")+st("|G/H| = "+d1)+'</p>'
+  +'<p><span class="eq">(G/K)/(H/K) ≅ G/H ≅ '+zn(d1)+'</span></p>';
+ }else s+='<p class="mut">The third theorem needs K ≤ H, which means d₁ | d₂. Try d₁ = 4, d₂ = 12 for n = 36, or swap the two numbers.</p>';
+ const dm=divisors(d2);
+ s+='<h2>Correspondence theorem for G/K</h2><p class="mut">Subgroups of G/K ≅ '+zn(d2)+' match the subgroups of G containing K = ⟨'+d2+'⟩, which are ⟨d⟩ for d | '+d2+'.</p>'
+ +'<div class="scroll"><table><tr><th>d</th><th>subgroup ⟨d⟩ of G ⊇ K</th><th>order in G</th><th>order in G/K</th></tr>'
+ +dm.map(d=>"<tr><td>"+d+"</td><td>{"+list(sub(n,d),14)+"}</td><td>"+(n/d)+"</td><td>"+(d2/d)+"</td></tr>").join("")+"</table></div>";
+ o.innerHTML=s}
+
+/* ---------- Tab 3 ---------- */
+function pre3(t,v,p){$("g3t").value=t;$("g3p").value=v;$("p3").value=p;doP()}
+function doP(){
+ const o=$("o3");let G;const p=+$("p3").value;
+ if(!Number.isInteger(p)||p<2||factor(p).length!=1||factor(p)[0][1]!=1){o.innerHTML='<p class="err">p must be a prime.</p>';return}
+ try{G=buildG($("g3t").value,$("g3p").value.trim())}catch(e){o.innerHTML='<p class="err">'+e+"</p>";return}
+ const A=analyse(G),N=A.N,f=factor(N);
+ const isP=f.length==1&&f[0][0]==p;
+ const k=isP?f[0][1]:0;
+ const fs=f.length?f.map(([q,e])=>q+(e>1?"<sup>"+e+"</sup>":"")).join(" · "):"1";
+ let s='<p>'+st(G.name)+st("|G| = "+N+" = "+fs)+st(isP?p+"-group ✓":"not a "+p+"-group",isP?"good":"bad")+st("|Z(G)| = "+A.centre.length)+'</p>'
+ +'<p class="mut">Z(G) = {'+names(G,A.centre)+'}</p>';
+ if(isP){
+  const parts_n=parts(k).length;
+  s+='<p>'+st(A.centre.length>1?"Z(G) is non-trivial ✓":"Z(G) trivial ✗",A.centre.length>1?"good":"bad")+st("p | |Z(G)| ? "+(A.centre.length%p==0?"yes":"no"))
+  +st("abelian groups of order "+p+"<sup>"+k+"</sup>: "+parts_n+" (partitions of "+k+")")+'</p>';
+ }
+ const sizes=A.classes.map(c=>c.length);
+ const sizeCounts={};sizes.forEach(z=>sizeCounts[z]=(sizeCounts[z]||0)+1);
+ const eq=Object.keys(sizeCounts).map(Number).sort((a,b)=>a-b).map(z=>sizeCounts[z]>1?sizeCounts[z]+"×"+z:""+z).join(" + ");
+ s+='<h3>Class equation</h3><p><span class="eq">'+N+" = "+eq+'</span> &nbsp;<span class="mut">(central classes have size 1)</span></p>';
+ const ok=sizes.every(z=>N%z==0);
+ s+='<p>'+st("every class size divides |G|: "+(ok?"✓":"✗"),ok?"good":"bad");
+ if(isP){const dv=sizes.filter(z=>z>1).every(z=>z%p==0);s+=st("every non-central size divisible by "+p+": "+(dv?"✓":"✗"),dv?"good":"bad")}
+ s+='</p><h3>Conjugacy classes</h3><div class="scroll"><table><tr><th>#</th><th>size</th><th>elements</th><th>central?</th></tr>'
+  +A.classes.map((c,i)=>"<tr><td>"+(i+1)+"</td><td>"+c.length+"</td><td style='white-space:normal'>{"+names(G,c.slice(0,24))+(c.length>24?" …":"")+"}</td><td>"+(c.length==1?"yes":"")+"</td></tr>").join("")+"</table></div>";
+ const hist={};A.orders.forEach(z=>hist[z]=(hist[z]||0)+1);
+ s+='<h3>Element orders</h3><p>'+Object.keys(hist).map(Number).sort((a,b)=>a-b).map(z=>st("order "+z+" × "+hist[z])).join("")+'</p>';
+ if(isP)s+='<p class="mut">In a '+p+'-group every element has order a power of '+p+'. The orders above confirm this.</p>';
+ o.innerHTML=s}
+
+/* ---------- Tab 4 ---------- */
+function setS(n){$("sn4").value=n;doSyCalc()}
+const bgcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};
+const bmp=(b,e,m)=>{let r=1n;b%=m;while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r};
+const SP=[2n,3n,5n,7n,11n,13n,17n,19n,23n,29n,31n,37n];
+function isPrimeB(n){if(n<2n)return false;for(const p of SP){if(n==p)return true;if(n%p==0n)return false}
+ let d=n-1n,s=0;while(d%2n==0n){d/=2n;s++}
+ for(const a of SP){let x=bmp(a,d,n);if(x==1n||x==n-1n)continue;let c=false;for(let i=1;i<s;i++){x=x*x%n;if(x==n-1n){c=true;break}}if(!c)return false}return true}
+function rho(n){for(let c=1n;;c++){let x=2n,y=2n,d=1n,k=0;const f=v=>(v*v+c)%n;while(d==1n){if(++k>4e6)throw"limit";x=f(x);y=f(f(y));d=bgcd(x>y?x-y:y-x,n)}if(d!=n)return d}}
+function factorB(n){const r=new Map();const go=m=>{if(m==1n)return;if(isPrimeB(m)){r.set(m,(r.get(m)||0)+1);return}
+ for(const p of SP){if(m%p==0n){go(p);go(m/p);return}}const d=rho(m);go(d);go(m/d)};go(n);return[...r.entries()].sort((a,b)=>a[0]<b[0]?-1:1)}
+function divsB(fs,cap){let d=[1n];for(const[p,e]of fs){const nd=[];let pw=1n;for(let i=0;i<=e;i++){for(const x of d)nd.push(x*pw);pw*=p;if(nd.length>cap)return null}d=nd}return d.sort((a,b)=>a<b?-1:1)}
+function candNp(f,p){const dv=divsB(f.filter(x=>x[0]!=p),300000);return dv&&dv.filter(d=>d%p==1n)}
+function fdiv(k,n){const M=n*2n;let r=1n;for(let i=2n;i<=k;i++){r=r*i%M;if(r==0n)return true;if(i>200000n)return true}return false}
+function indexTest(n,f){
+ for(const[p]of f){const k=candNp(f,p);if(!k)continue;const g=k.filter(d=>d>1n);
+  if(g.length&&g.every(d=>!fdiv(d,n)))return"<br>Index argument: a simple G acts faithfully on its n<sub>"+p+"</sub> Sylow "+p+"-subgroups, so it would embed in A<sub>k</sub> with k = n<sub>"+p+"</sub>, and |G| would divide k!/2. Here n<sub>"+p+"</sub> ∈ {"+g.join(", ")+"} and |G| divides none of the k!/2, so G is <b>not simple</b>."}
+ return""}
+function elemCount(n,f){let c=1n;const pt=[],used=new Set();
+ for(const[p,a]of f){if(a!=1)continue;const k=candNp(f,p);if(!k)continue;const g=k.filter(d=>d>1n);if(g.length){const z=g[0]*(p-1n);c+=z;used.add(p);pt.push(z+" of order "+p)}}
+ const ix=indexTest(n,f);let out="";
+ if(pt.length){
+  const head="Element count if G were simple (every n<sub>p</sub> &gt; 1): 1 + "+pt.join(" + ")+" = "+c;
+  if(c>n)return head+" &gt; "+n+", which is impossible, so G is <b>not simple</b>.";
+  const rest=n-(c-1n);
+  for(const[q,a]of f){if(used.has(q))continue;if(q**BigInt(a)==rest)return head+". That uses "+(c-1n)+" non-identity elements and leaves "+rest+" elements (including e). This is exactly the size of one Sylow "+q+"-subgroup, so there is only one. It is normal, so G is <b>not simple</b>."}
+  out=head+" ≤ "+n+", so no contradiction from counting alone."}
+ if(ix)return out+ix;
+ return out?out+" More work is needed (e.g. A<sub>5</sub> of order 60 is simple).":"More work is needed to decide simplicity."}
+function doSyCalc(){
+ const o=$("o4a"),t=$("sn4").value.trim();
+ if(!/^\d+$/.test(t)||BigInt(t)<2n||BigInt(t)>10n**18n){o.innerHTML='<p class="err">Enter an integer n with 2 ≤ n ≤ 10<sup>18</sup>.</p>';return}
+ const n=BigInt(t);let f;
+ try{f=factorB(n)}catch(e){o.innerHTML='<p class="err">n has prime factors too large to find here in reasonable time.</p>';return}
+ const fm=(p,e)=>p+(e>1?"<sup>"+e+"</sup>":""),ls=(a,k)=>a.length>k?a.slice(0,k).join(", ")+", … ("+a.length+" values)":a.join(", ");
+ let s='<p>'+st("|G| = "+n+" = "+f.map(([p,e])=>fm(p,e)).join(" · "))+'</p>'
+ +'<div class="scroll"><table><tr><th>p</th><th>Sylow order p<sup>a</sup></th><th>m = |G| / p<sup>a</sup></th><th>number of divisors of m</th><th>possible n<sub>p</sub> (≡ 1 mod p, divides m)</th><th>conclusion</th></tr>';
+ const normals=[];let unknown=false;
+ for(const[p,a]of f){const m=n/p**BigInt(a),D=f.filter(x=>x[0]!=p).reduce((t,x)=>t*(x[1]+1),1),c=candNp(f,p);
+  let cl,cs;
+  if(!c){unknown=true;cs="(too many divisors to list)";cl="not listed"}
+  else{const uniq=c.length==1;if(uniq&&m>1n)normals.push(p);cs=ls(c,24);cl=m==1n?"unique (G is a p-group)":uniq?"n<sub>"+p+"</sub> = 1, so normal":c.length+" possible values"}
+  s+="<tr><td>"+p+"</td><td>"+p**BigInt(a)+"</td><td>"+m+"</td><td>"+D+"</td><td style='white-space:normal'>"+cs+"</td><td>"+cl+"</td></tr>"}
+ s+="</table></div>";
+ s+=normals.length?'<p>'+st("Sylow "+normals.join(" and ")+"-subgroup"+(normals.length>1?"s are":" is")+" forced to be normal (n<sub>p</sub> = 1), so no simple group of order "+n+" exists","good")+'</p>'+(normals.length==f.length?'<p class="mut">Every Sylow subgroup is normal, so G is the direct product of its Sylow subgroups'+(f.every(([p,a])=>a==1)?', each cyclic of prime order, so G is cyclic.':'.')+'</p>':'')
+  :(f.length>1&&!unknown?'<p class="mut">No Sylow subgroup is forced to be normal by n<sub>p</sub> alone. '+elemCount(n,f)+'</p>':'');
+ if(f.length==1){const[p,a]=f[0];s+='<p class="mut">'+(a==1?'|G| = '+p+' is prime, so G ≅ Z<sub>'+p+'</sub>, which is simple.':'|G| = '+p+'<sup>'+a+'</sup> is a prime power, so G is a p-group. Its centre is non-trivial, so G is <b>not simple</b>.')+'</p>'}
+ o.innerHTML=s}
+function pre4(t,v){$("g4t").value=t;$("g4p").value=v;doSyGroup()}
+function closure(T,id,gens){const S=new Set([id]);let fr=[id];while(fr.length){const nf=[];for(const x of fr)for(const g of gens){const y=T[x][g];if(!S.has(y)){S.add(y);nf.push(y)}}fr=nf}return[...S].sort((a,b)=>a-b)}
+function allSubgroups(A){
+ const m=new Map(),q=[[A.id]];m.set(String([A.id]),[A.id]);
+ while(q.length){const S=q.pop();for(let g=0;g<A.N;g++){if(S.includes(g))continue;const C=closure(A.T,A.id,S.concat(g)),k=String(C);if(!m.has(k)){m.set(k,C);q.push(C)}}}
+ return[...m.values()]}
+function doSyGroup(){
+ const o=$("o4b");let G;
+ try{G=buildG($("g4t").value,$("g4p").value.trim())}catch(e){o.innerHTML='<p class="err">'+e+"</p>";return}
+ if(G.els.length>60){o.innerHTML='<p class="err">Order is '+G.els.length+'; the subgroup search is limited to order 60.</p>';return}
+ const A=analyse(G),N=A.N,f=factor(N);
+ if(N==1){o.innerHTML='<p class="mut">Trivial group.</p>';return}
+ const subs=allSubgroups(A);
+ let s='<p>'+st(G.name)+st("|G| = "+N+" = "+f.map(([p,e])=>p+(e>1?"<sup>"+e+"</sup>":"")).join(" · "))+st(subs.length+" subgroups in total")+'</p>'
+ +'<div class="scroll"><table><tr><th>p</th><th>Sylow order</th><th>m</th><th>n<sub>p</sub> (counted)</th><th>≡ 1 mod p</th><th>divides m</th><th>all conjugate</th><th>|N(P)|</th><th>normal?</th></tr>';
+ let det="";
+ for(const[p,a]of f){
+  const q=p**a,m=N/q,Ps=subs.filter(S=>S.length==q),np=Ps.length;
+  const P=Ps[0],conj=g=>[...new Set(P.map(x=>A.T[A.T[g][x]][A.invs[g]]))].sort((x,y)=>x-y);
+  const orbit=new Set();let nsz=0;for(let g=0;g<N;g++){const c=conj(g);orbit.add(String(c));if(String(c)==String(P))nsz++}
+  s+="<tr><td>"+p+"</td><td>"+q+"</td><td>"+m+"</td><td><b>"+np+"</b></td><td>"+(np%p==1%p?"✓":"✗")+"</td><td>"+(m%np==0?"✓":"✗")+"</td><td>"+(orbit.size==np?"✓":"✗")+"</td><td>"+nsz+"</td><td>"+(np==1?"yes":"no")+"</td></tr>";
+  det+='<h3>Sylow '+p+'-subgroups ('+np+' of order '+q+')</h3><div class="scroll" style="max-height:220px">'
+   +Ps.map((S,i)=>'<p class="mut"><b>P'+(i+1)+"</b> = {"+names(G,S)+"} "+(S.some(x=>A.orders[x]==q)?"(cyclic)":"(not cyclic)")+"</p>").join("")+"</div>";
+ }
+ s+="</table></div>"
+ +'<p class="mut">n<sub>p</sub> = [G : N(P)] = |G| / |N(P)|, and all Sylow p-subgroups are conjugate to each other (Sylow 2).</p>'+det;
+ o.innerHTML=s}
+
+/* ---------- Real-world extras ---------- */
+const isPrime=n=>Number.isInteger(n)&&n>=2&&factor(n).length==1&&factor(n)[0][1]==1;
+const modpow=(b,e,m)=>{let r=1;b%=m;while(e>0){if(e%2)r=r*b%m;b=b*b%m;e=Math.floor(e/2)}return r};
+const ordMod=(g,p)=>{let k=1,x=g%p;while(x!=1){x=x*g%p;k++}return k};
+const fact=n=>n<2?1:n*fact(n-1);
+
+function setPz(w,v){$("pzs").value=w;$("pzv").value=v;doPuzzle()}
+function doPuzzle(){
+ const w=+$("pzs").value,N=w*w,o=$("o1c");
+ const a=$("pzv").value.split(/[\s,]+/).filter(Boolean).map(Number);
+ if(a.length!=N||[...Array(N).keys()].some(i=>!a.includes(i))){o.innerHTML='<p class="err">Enter each number from 0 to '+(N-1)+' exactly once ('+N+' numbers, 0 = blank).</p>';return}
+ const t=a.filter(x=>x);let inv=0;for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++)if(t[i]>t[j])inv++;
+ const br=w-Math.floor(a.indexOf(0)/w),ok=w%2?inv%2==0:(inv+br)%2==1;
+ let g="<table>";for(let r=0;r<w;r++){g+="<tr>";for(let c=0;c<w;c++){const v=a[r*w+c];g+="<td>"+(v?v:"·")+"</td>"}g+="</tr>"}g+="</table>";
+ o.innerHTML=g+'<p>'+st("inversions = "+inv)+(w%2?"":st("blank is in row "+br+" from the bottom"))
+  +st(ok?"SOLVABLE ✓":"NOT solvable ✗",ok?"good":"bad")+'</p>'
+  +'<p class="mut">Rule for this size: '+(w%2?"solvable exactly when the number of inversions is even.":"solvable exactly when (inversions + blank row from the bottom) is odd.")
+  +' Reachable boards: '+N+'!/2 = '+(fact(N)/2).toLocaleString("en-US")+' out of '+fact(N).toLocaleString("en-US")+'.</p>'}
+
+function setC(m,n,a,b){$("cm").value=m;$("cn").value=n;$("ca").value=a;$("cb").value=b;doCRT()}
+function doCRT(){
+ const m=+$("cm").value,n=+$("cn").value,a=+$("ca").value,b=+$("cb").value,o=$("o2c");
+ if(![m,n,a,b].every(Number.isInteger)||m<2||n<2||m>100||n>100||a<0||b<0){o.innerHTML='<p class="err">Use integers: m, n from 2 to 100 and a, b ≥ 0.</p>';return}
+ const g=gcd(m,n),l=lcm(m,n),N=m*n,pairs=new Set();let ker=0;
+ for(let x=0;x<N;x++){pairs.add((x%m)+","+(x%n));if(x%m==0&&x%n==0)ker++}
+ let s='<p>'+st("φ : "+zn(N)+" → "+zn(m)+" × "+zn(n))+st("gcd(m, n) = "+g)+st("|ker φ| = "+ker)+st("|im φ| = "+pairs.size+" = lcm(m, n)")+'</p>'
+  +'<p><span class="eq">|G| / |ker φ| = '+N+' / '+ker+' = '+(N/ker)+' = |im φ| '+(N/ker==pairs.size?"✓":"✗")+'</span></p>'
+  +'<p>'+(g==1?st("φ is an isomorphism: "+zn(N)+" ≅ "+zn(m)+" × "+zn(n)+" ✓","good"):st("not an isomorphism: the kernel is non-trivial, so "+zn(N)+" ≇ "+zn(m)+" × "+zn(n),"bad"))+'</p>';
+ let x0=-1;for(let x=0;x<l;x++)if(x%m==a%m&&x%n==b%n){x0=x;break}
+ s+='<h3>System x ≡ '+(a%m)+' (mod '+m+'), x ≡ '+(b%n)+' (mod '+n+')</h3>';
+ s+=x0>=0?'<p>'+st("x = "+x0+" works","good")+st("all solutions: x ≡ "+x0+" (mod "+l+")")+'</p><p class="mut">Check: '+x0+' mod '+m+' = '+(x0%m)+', '+x0+' mod '+n+' = '+(x0%n)+'.</p>'
+  :'<p class="err">No solution. A solution exists only when gcd(m, n) = '+g+' divides a − b.</p>';
+ o.innerHTML=s}
+
+function setB(n,c,r){$("bn").value=n;$("bc").value=c;$("br").value=r;doBurn()}
+function doBurn(){
+ const n=+$("bn").value,c=+$("bc").value,refl=$("br").value=="d",o=$("o3c");
+ if(!Number.isInteger(n)||!Number.isInteger(c)||n<3||n>12||c<1||c>6){o.innerHTML='<p class="err">Use integers: n from 3 to 12 and c from 1 to 6.</p>';return}
+ const I=[...Array(n).keys()],G=[];
+ for(let k=0;k<n;k++)G.push({lab:"rotation by "+k,p:I.map(i=>(i+k)%n)});
+ if(refl)for(let k=0;k<n;k++)G.push({lab:"reflection "+k,p:I.map(i=>(k-i+n)%n)});
+ const rows=G.map(g=>{const cy=cyc(g.p).length;return{lab:g.lab,cy,fix:c**cy}});
+ const tot=rows.reduce((s,r)=>s+r.fix,0),cnt=tot/G.length;
+ let brute=null;
+ if(c**n<=100000){const seen=new Set();for(let x=0;x<c**n;x++){const w=[];let y=x;for(let i=0;i<n;i++){w.push(y%c);y=Math.floor(y/c)}let best=null;for(const g of G){const key=g.p.map(i=>w[i]).join("");if(best===null||key<best)best=key}seen.add(best)}brute=seen.size}
+ let s='<p>'+st("|G| = "+G.length+" ("+(refl?"D<sub>"+n+"</sub>":"C<sub>"+n+"</sub>")+")")+st("Σ fix(g) = "+tot)+st("orbits = "+tot+" / "+G.length+" = "+cnt,"good")
+  +(brute!==null?st("brute-force check: "+brute+(brute==cnt?" ✓":" ✗"),brute==cnt?"good":"bad"):"")+'</p>';
+ const f=factor(G.length);
+ if(f.length==1){const p=f[0][0],d=c**n-c;s+='<p class="mut">|G| = '+G.length+' is a power of '+p+', so G is a p-group. Class-equation idea: the number of colourings is c<sup>n</sup> = '+c**n+', and only the '+c+' one-colour boards are fixed by all of G, so '+c**n+' − '+c+' = '+d+' must be divisible by '+p+' '+(d%p==0?"✓":"✗")+'.</p>'}
+ s+='<h3>Fixed colourings per symmetry</h3><div class="scroll" style="max-height:260px"><table><tr><th>symmetry g</th><th>cycles of g</th><th>fix(g) = c<sup>cycles</sup></th></tr>'
+  +rows.map(r=>"<tr><td>"+r.lab+"</td><td>"+r.cy+"</td><td>"+r.fix+"</td></tr>").join("")+"</table></div>";
+ o.innerHTML=s}
+
+function setD(p,g,a,b){$("dp").value=p;$("dg").value=g;$("da").value=a;$("db").value=b;doDH()}
+function doDH(){
+ const p=+$("dp").value,g=+$("dg").value,a=+$("da").value,b=+$("db").value,o=$("o4c");
+ if(!isPrime(p)||p<5||p>9973||![g,a,b].every(Number.isInteger)||g<2||g>p-2||a<1||b<1||a>p-1||b>p-1){o.innerHTML='<p class="err">Use a prime p from 5 to 9973, 2 ≤ g ≤ p − 2, and 1 ≤ a, b ≤ p − 1.</p>';return}
+ const N=ordMod(g,p),f=factor(N),A=modpow(g,a,p),B=modpow(g,b,p),K1=modpow(B,a,p),K2=modpow(A,b,p);
+ const fs=f.map(([q,e])=>q+(e>1?"<sup>"+e+"</sup>":"")).join(" · "),pf=factor(p-1).map(([q,e])=>q+(e>1?"<sup>"+e+"</sup>":"")).join(" · ");
+ const parts=f.map(([q,e])=>{const qe=q**e,gq=modpow(g,N/qe,p),hq=modpow(A,N/qe,p);let x=0,t=1;while(t!=hq&&x<qe){t=t*gq%p;x++}return{qe,gq,hq,x}});
+ let X=0;for(let y=0;y<N;y++)if(parts.every(r=>y%r.qe==r.x)){X=y;break}
+ let s='<p>'+st("|Z<sub>"+p+"</sub>*| = "+(p-1)+" = "+pf)+st("order of g = "+N+(N==p-1?" (primitive root ✓)":" (not a primitive root)"),N==p-1?"good":"")+'</p>'
+  +'<p>'+st("A = g<sup>a</sup> = "+A)+st("B = g<sup>b</sup> = "+B)+st("shared key: B<sup>a</sup> = "+K1+", A<sup>b</sup> = "+K2+(K1==K2?" ✓":" ✗"),K1==K2?"good":"bad")+'</p>'
+  +'<h3>Attack: Eve sees p, g, A and wants a</h3><p class="mut">⟨g⟩ is cyclic of order '+N+' = '+fs+'. A cyclic group is abelian, so each Sylow q-subgroup is unique and normal (n<sub>q</sub> = 1). Eve solves g<sup>x</sup> = A in each Sylow subgroup, then combines the answers with CRT.</p>'
+  +'<div class="scroll"><table><tr><th>q<sup>e</sup></th><th>generator g<sub>q</sub> = g<sup>N/q^e</sup></th><th>A<sub>q</sub> = A<sup>N/q^e</sup></th><th>x mod q<sup>e</sup></th></tr>'
+  +parts.map(r=>"<tr><td>"+r.qe+"</td><td>"+r.gq+"</td><td>"+r.hq+"</td><td>"+r.x+"</td></tr>").join("")+"</table></div>"
+  +'<p>'+st("CRT gives x = "+X+" (mod "+N+")")+st("g<sup>x</sup> mod p = "+modpow(g,X,p)+(modpow(g,X,p)==A?" = A ✓":" ≠ A ✗"),modpow(g,X,p)==A?"good":"bad")+st("a mod "+N+" = "+(a%N)+(X==a%N?" ✓":" ✗"),X==a%N?"good":"bad")+'</p>'
+  +'<p class="mut">Each Sylow subgroup is small, so the search is fast. Real systems pick p = 2q + 1 (a safe prime) so that the large Sylow subgroup of order q stays out of reach.</p>';
+ o.innerHTML=s}
+
+/* ---------- Tab 5: quotients and lattice ---------- */
+let G5=null;
+function pre5(t,v){$("g5t").value=t;$("g5p").value=v;doLoad5()}
+function isNormalSub(A,S){const set=new Set(S);for(let g=0;g<A.N;g++)for(const x of S)if(!set.has(A.T[A.T[g][x]][A.invs[g]]))return false;return true}
+function doLoad5(){
+ const o=$("o5");let G;
+ try{G=buildG($("g5t").value,$("g5p").value.trim())}catch(e){o.innerHTML='<p class="err">'+e+"</p>";return}
+ if(G.els.length>60){o.innerHTML='<p class="err">Order is '+G.els.length+'; this tab is limited to order 60.</p>';return}
+ const A=analyse(G),N=A.N,subs=allSubgroups(A).sort((a,b)=>a.length-b.length||(a.join()<b.join()?-1:1));
+ const norm=subs.map(S=>isNormalSub(A,S));G5={G,A,subs,norm};
+ const k=subs.length,sets=subs.map(S=>new Set(S));
+ const inc=(i,j)=>i!=j&&subs[i].length<subs[j].length&&subs[j].length%subs[i].length==0&&subs[i].every(x=>sets[j].has(x));
+ const cov=[];for(let i=0;i<k;i++)for(let j=0;j<k;j++)if(inc(i,j)){let c=true;for(let m=0;m<k&&c;m++)if(inc(i,m)&&inc(m,j))c=false;if(c)cov.push([i,j])}
+ const ord=[...new Set(subs.map(S=>S.length))],byL=ord.map(L=>subs.map((S,i)=>i).filter(i=>subs[i].length==L));
+ const W=Math.max(360,Math.max(...byL.map(a=>a.length))*46+40),H=ord.length*72+30,pos=[];
+ byL.forEach((arr,li)=>arr.forEach((i,j)=>pos[i]=[W*(j+1)/(arr.length+1),H-40-li*72]));
+ let svg='<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Subgroup lattice">'
+  +cov.map(([i,j])=>'<line x1="'+pos[i][0]+'" y1="'+pos[i][1]+'" x2="'+pos[j][0]+'" y2="'+pos[j][1]+'" stroke="var(--bd)" stroke-width="1.5"/>').join("")
+  +subs.map((S,i)=>'<g><title>Order '+S.length+(norm[i]?" (normal)":" (not normal)")+": {"+names(G,S.slice(0,12)).replace(/<[^>]+>/g,"")+(S.length>12?" …":"")+'}</title><circle cx="'+pos[i][0]+'" cy="'+pos[i][1]+'" r="15" fill="'+(norm[i]?"var(--ac2)":"var(--card)")+'" stroke="var(--ac2)" stroke-width="2"/><text x="'+pos[i][0]+'" y="'+(pos[i][1]+4)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+(norm[i]?"#081a3b":"var(--fg)")+'">'+S.length+'</text></g>').join("")+'</svg>';
+ const nn=norm.filter(x=>x).length,simple=N>1&&nn==2;
+ o.innerHTML='<p>'+st(G.name+", order "+N)+st(k+" subgroups")+st(nn+" normal")+(simple?st("G is simple","good"):"")+'</p>'
+  +'<div class="scroll" style="max-height:460px">'+svg+'</div><p class="mut">Filled = normal, hollow = not normal. The number is the order of the subgroup.</p>'
+  +'<h3>All subgroups</h3><div class="scroll" style="max-height:260px"><table><tr><th>#</th><th>order</th><th>index</th><th>normal?</th><th>elements</th></tr>'
+  +subs.map((S,i)=>"<tr><td>"+(i+1)+"</td><td>"+S.length+"</td><td>"+(N/S.length)+"</td><td>"+(norm[i]?"yes":"no")+"</td><td style='white-space:normal'>{"+names(G,S.slice(0,14))+(S.length>14?" …":"")+"}</td></tr>").join("")+"</table></div>";
+ let dflt=norm.findIndex((x,i)=>x&&subs[i].length>1&&subs[i].length<N);if(dflt<0)dflt=0;
+ $("qn").innerHTML=subs.map((S,i)=>'<option value="'+i+'">#'+(i+1)+" · order "+S.length+(norm[i]?" · normal":" · not normal")+" · {"+names(G,S.slice(0,6)).replace(/<[^>]+>/g,"")+(S.length>6?" …":"")+"}</option>").join("");
+ $("qn").value=dflt;doQuo()}
+function abName(q,hist){
+ const key=h=>Object.keys(h).map(Number).sort((a,b)=>a-b).map(z=>z+":"+h[z]).join(","),target=key(hist);
+ let combos=[[]];
+ for(const[p,e]of factor(q)){const nc=[];for(const c of combos)for(const pr of parts(e))nc.push(c.concat(pr.map(k=>p**k)));combos=nc}
+ for(const c of combos){const h={};let els=[[]];
+  for(const f of c){const nx=[];for(const e of els)for(let a=0;a<f;a++)nx.push(e.concat(a));els=nx}
+  for(const e of els){let o=1;e.forEach((a,i)=>{o=lcm(o,c[i]/gcd(c[i],a))});h[o]=(h[o]||0)+1}
+  if(key(h)==target)return c.map(zn).join(" × ")}
+ return null}
+function doQuo(){
+ if(!G5)return;const{G,A,subs,norm}=G5,i=+$("qn").value,S=subs[i],o=$("o5q"),N=A.N,T=A.T;
+ if(!norm[i]){let w="";for(let g=0;g<N&&!w;g++)for(const x of S){const y=T[T[g][x]][A.invs[g]];if(!S.includes(y)){w='g = '+G.lab(G.els[g])+', n = '+G.lab(G.els[x])+', but g·n·g⁻¹ = '+G.lab(G.els[y])+' is not in N.';break}}
+  o.innerHTML='<p>'+st("N is NOT normal","bad")+'</p><p>'+w+' So left cosets differ from right cosets, and G/N cannot be formed as a group.</p>';return}
+ const ids=[A.id,...[...Array(N).keys()].filter(x=>x!=A.id)],cos=[],ci=Array(N).fill(-1);
+ for(const g of ids){if(ci[g]>=0)continue;const c=S.map(x=>T[g][x]).sort((a,b)=>a-b);c.forEach(y=>ci[y]=cos.length);cos.push(c)}
+ const q=cos.length,M=cos.map(a=>cos.map(b=>ci[T[a[0]][b[0]]])),lab=c=>c==0?"N":G.lab(G.els[cos[c][0]])+"N";
+ const od=cos.map((_,c)=>{let k=1,x=c;while(x!=0){x=M[x][c];k++}return k}),hist={};od.forEach(z=>hist[z]=(hist[z]||0)+1);
+ const ab=M.every((r,a)=>r.every((v,b)=>v==M[b][a])),cy=od.includes(q);
+ const nm=cy?zn(q):ab?(abName(q,hist)||"abelian, not cyclic"):({6:"S<sub>3</sub>",10:"D<sub>5</sub>"}[q]||(q==8?(hist[2]==1?"Q<sub>8</sub>":"D<sub>4</sub>"):q==12?(hist[2]==3?"A<sub>4</sub>":hist[2]==7?"D<sub>6</sub>":"Z<sub>3</sub> ⋊ Z<sub>4</sub>"):"non-abelian of order "+q));
+ const nsub=subs.filter(Tt=>S.every(x=>Tt.includes(x))).length;
+ let s='<p>'+st("N is normal ✓","good")+st("|N| = "+S.length)+st("|G/N| = "+N+" / "+S.length+" = "+q)+st("G/N ≅ "+nm,"good")+st(ab?"abelian":"non-abelian")+'</p>'
+  +'<p class="mut">The projection π : G → G/N, g ↦ gN is a homomorphism with kernel N, so the First Isomorphism Theorem holds with im π = G/N. By the Correspondence Theorem, G/N has '+nsub+' subgroups (one for each subgroup of G containing N). Element orders in G/N: '+Object.keys(hist).map(Number).sort((a,b)=>a-b).map(z=>hist[z]+"× order "+z).join(", ")+'.</p>'
+  +'<h3>Cosets</h3><div class="scroll" style="max-height:200px">'+cos.map((c,j)=>'<p class="mut"><b>'+lab(j)+"</b> = {"+names(G,c.slice(0,12))+(c.length>12?" …":"")+"}</p>").join("")+'</div>';
+ if(q<=12)s+='<h3>Multiplication table of G/N</h3><div class="scroll"><table><tr><th>·</th>'+cos.map((_,j)=>"<th>"+lab(j)+"</th>").join("")+"</tr>"+M.map((r,a)=>"<tr><td class='id'>"+lab(a)+"</td>"+r.map(v=>"<td>"+lab(v)+"</td>").join("")+"</tr>").join("")+"</table></div>";
+ else s+='<p class="mut">The multiplication table is shown only when |G/N| ≤ 12.</p>';
+ o.innerHTML=s}
+
+/* ---------- Tab 6: quiz ---------- */
+let Qs={ans:-1,done:true,ok:0,tot:0};
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const TF=[["The kernel of a homomorphism is always a normal subgroup.",true,"Yes: if f(n) = e then f(gng⁻¹) = f(g)f(n)f(g)⁻¹ = e."],
+["Every subgroup of a group is the kernel of some homomorphism.",false,"Kernels are always normal, so a non-normal subgroup (such as ⟨(12)⟩ in S₃) is never a kernel."],
+["Every group of order 15 is cyclic.",true,"n₃ must be 1 and n₅ must be 1, so both Sylow subgroups are normal and G ≅ Z₃ × Z₅ ≅ Z₁₅."],
+["Every group of order 12 has a normal Sylow 3-subgroup.",false,"A₄ has order 12 and four Sylow 3-subgroups."],
+["A non-trivial p-group can have a trivial centre.",false,"The class equation shows p divides |Z(G)|, so the centre is non-trivial."],
+["A₅ is a simple group.",true,"A₅ has order 60 and no proper non-trivial normal subgroup. It is the smallest non-abelian simple group."],
+["The Sylow p-subgroup of a finite group is always unique.",false,"Unique only when n_p = 1. S₃ has three Sylow 2-subgroups."],
+["A subgroup of index 2 is always normal.",true,"It has only two left cosets and two right cosets, and the cosets coincide."],
+["Every group of order p² is abelian.",true,"Its centre is non-trivial, and G/Z(G) cyclic would force G abelian."],
+["Z₂ × Z₄ is isomorphic to Z₈.",false,"Z₈ has an element of order 8; Z₂ × Z₄ has none (gcd(2, 4) = 2 ≠ 1)."],
+["If K ≤ H ≤ G are all normal in G, then (G/K)/(H/K) ≅ G/H.",true,"This is the Third Isomorphism Theorem."],
+["The number of Sylow p-subgroups n_p always divides p^a, the order of a Sylow p-subgroup.",false,"n_p divides m = |G|/p^a, the part of |G| coprime to p."],
+["Every group of order 12 has a normal Sylow 2-subgroup or a normal Sylow 3-subgroup.",true,"If n₃ = 4 there are 8 elements of order 3, which leaves exactly 4 elements for a Sylow 2-subgroup, so n₂ = 1."],
+["No group of order 56 is simple.",true,"If n₇ = 8 there are 48 elements of order 7, leaving 8 elements, which fill exactly one Sylow 2-subgroup. Either way a Sylow subgroup is normal."],
+["If a prime p divides |G|, then G has an element of order p.",true,"This is Cauchy's theorem (also a consequence of Sylow 1)."],
+["S₄ has exactly four Sylow 3-subgroups.",true,"n₃ divides 8 and is ≡ 1 mod 3, so n₃ ∈ {1, 4}. S₄ has eight 3-cycles, giving 4 subgroups of order 3."],
+["The Sylow 2-subgroups of S₄ are normal.",false,"n₂ = 3: there are three conjugate copies of D₄, so none is normal."],
+["Z₃ × Z₃ is isomorphic to Z₉.",false,"Z₉ has an element of order 9, but every element of Z₃ × Z₃ has order at most 3."],
+["A₄ has a subgroup of order 6.",false,"A₄ has order 12 but no subgroup of order 6, so Lagrange's converse fails."]];
+function mcq(c,ds){const o=[c];for(const d of ds)if(!o.includes(d)&&d>0)o.push(d);let x=c+1;while(o.length<4){if(!o.includes(x))o.push(x);x++}const s=o.slice(0,4).sort(()=>Math.random()-.5);return{opts:s.map(String),ans:s.indexOf(c)}}
+function genQ(){
+ const t=rnd(5),YN=["Yes","No"];
+ if(t==0){const m=pick([4,6,8,9,10,12]),n=pick([4,6,8,9,10,12,15]),k=1+rnd(11),ok=(m*k)%n==0;
+  return{q:"Is f : "+zn(m)+" → "+zn(n)+", x ↦ "+k+"x a well-defined homomorphism?",opts:YN,ans:ok?0:1,exp:"It is a homomorphism exactly when n divides m·k. Here m·k = "+m*k+" and "+m*k+" mod "+n+" = "+(m*k)%n+"."}}
+ if(t==1){let m=12,n=18,k=3;for(let i=0;i<200;i++){const a=pick([6,8,9,10,12,15,18,20]),b=pick([4,6,8,9,10,12,15,18]),c=1+rnd(15);if((a*c)%b==0){m=a;n=b;k=c;break}}
+  const im=n/gcd(n,k),ker=m/im,r=mcq(ker,[im,m,gcd(n,k),ker*2]);
+  return{q:"For the homomorphism f : "+zn(m)+" → "+zn(n)+", x ↦ "+k+"x, how many elements does ker f have?",opts:r.opts,ans:r.ans,exp:"|im f| = n / gcd(n, k) = "+n+" / "+gcd(n,k)+" = "+im+". By the First Isomorphism Theorem, |ker f| = "+m+" / "+im+" = "+ker+"."}}
+ if(t==2){const N=pick([12,15,18,20,21,28,30,35,36,42,45,56,63,66,75,99]),f=factor(N),[p,a]=pick(f),m=N/p**a,c=divisors(m).filter(d=>d%p==1),ok=c.length==1;
+  return{q:"Let |G| = "+N+". Does Sylow's theorem force the Sylow "+p+"-subgroup to be normal?",opts:YN,ans:ok?0:1,exp:"Here m = "+m+". n_"+p+" divides "+m+" and is ≡ 1 mod "+p+", so n_"+p+" ∈ {"+c.join(", ")+"}. "+(ok?"Only 1 is possible, so the subgroup is normal.":"More than one value is possible, so normality is not forced by counting alone.")}}
+ if(t==3){const a=pick([2,3,4,6,8,9,12]),b=pick([2,3,4,5,6,8,9]),g=gcd(a,b);
+  return{q:"Is "+zn(a)+" × "+zn(b)+" isomorphic to "+zn(a*b)+"?",opts:YN,ans:g==1?0:1,exp:"By CRT, Z_a × Z_b ≅ Z_ab exactly when gcd(a, b) = 1. Here gcd("+a+", "+b+") = "+g+"."}}
+ const [s,v,e]=pick(TF);return{q:"True or false: "+s,opts:["True","False"],ans:v?0:1,exp:e}}
+function newQ(){let Q=genQ();Qs.seen=Qs.seen||new Set();
+ for(let i=0;i<40&&Qs.seen.has(Q.q);i++)Q=genQ();
+ if(Qs.seen.has(Q.q))Qs.seen.clear();Qs.seen.add(Q.q);Qs.ans=Q.ans;Qs.exp=Q.exp;Qs.done=false;
+ $("qq").innerHTML=Q.q;$("qo").innerHTML=Q.opts.map((x,i)=>'<button onclick="ansQ('+i+')">'+x+"</button>").join("");$("qf").innerHTML=""}
+function ansQ(i){if(Qs.done)return;Qs.done=true;const ok=i==Qs.ans;Qs.tot++;if(ok)Qs.ok++;
+ $("qs").textContent="Score: "+Qs.ok+" / "+Qs.tot;
+ $("qf").innerHTML='<p>'+st(ok?"Correct ✓":"Not quite ✗",ok?"good":"bad")+'</p><p class="mut">'+Qs.exp+"</p>"}
+
+/* ---------- Tab 8: computation ---------- */
+const pL=s=>s.split(/[\s,×x]+/).filter(Boolean).map(Number);
+const okL=a=>a.length>0&&a.length<=4&&a.every(v=>Number.isInteger(v)&&v>=1&&v<=1000);
+const phiN=n=>{let r=n;for(const[p]of factor(n))r=r/p*(p-1);return r};
+const tuples=R=>{let t=[[]];for(const r of R){const nt=[];for(const x of t)for(let v=0;v<r;v++)nt.push(x.concat(v));t=nt}return t};
+const tup=a=>"("+a.join(", ")+")";
+function setHZ(m,n){$("hzm").value=m;$("hzn").value=n;doHomZ()}
+function setAb(a,b){$("hA").value=a;$("hB").value=b;doAb()}
+function setRg(a,b){$("rA").value=a;$("rB").value=b;doRing()}
+function doHomZ(){
+ const m=+$("hzm").value,n=+$("hzn").value,o=$("o8a");
+ if(!Number.isInteger(m)||!Number.isInteger(n)||m<1||n<1||m>1e9||n>1e9){o.innerHTML='<p class="err">Use integers m, n from 1 to 10^9.</p>';return}
+ const g=gcd(m,n),d=n/g;
+ let s='<p class="mut"><b>Method.</b> Step 1: f is determined by k = f(1). Step 2: f is well defined exactly when m·k ≡ 0 (mod n), which means k is a multiple of n / gcd(m, n) = '+d+'. Step 3: so k ∈ {0, '+d+', 2·'+d+', …, '+(g-1)+'·'+d+'}, and there are gcd(m, n) = '+g+' homomorphisms. As a group, Hom('+zn(m)+', '+zn(n)+') ≅ '+zn(g)+'.</p>'
+  +'<p>'+st("number of homomorphisms = gcd("+m+", "+n+") = "+g,"good")+(m==n?st("isomorphisms (automorphisms) = φ("+n+") = "+phiN(n)):"")+'</p>';
+ if(g<=20000){let inj=0,sur=0,iso=0;const rows=[];
+  for(let j=0;j<g;j++){const k=j*d,im=n/gcd(n,k),ker=m/im,I=ker==1,S=im==n;inj+=I;sur+=S;iso+=I&&S;if(rows.length<40)rows.push([k,ker,im,I,S])}
+  s+='<p>'+st("injective: "+inj)+st("surjective: "+sur)+st("isomorphisms: "+iso)+'</p><div class="scroll" style="max-height:300px"><table><tr><th>k = f(1)</th><th>rule</th><th>|ker f|</th><th>|im f|</th><th>type</th></tr>'
+  +rows.map(([k,ker,im,I,S])=>"<tr><td>"+k+"</td><td>x ↦ "+k+"x</td><td>"+ker+"</td><td>"+im+"</td><td>"+(I&&S?"isomorphism":I?"injective":S?"surjective":im==1?"trivial":"neither")+"</td></tr>").join("")+"</table></div>"+(g>40?'<p class="mut">Showing the first 40 of '+g+'. For each k: |im f| = n / gcd(n, k) and |ker f| = m / |im f|.</p>':"")}
+ o.innerHTML=s}
+function doAb(){
+ const A=pL($("hA").value),B=pL($("hB").value),o=$("o8b");
+ if(!okL(A)||!okL(B)){o.innerHTML='<p class="err">Enter 1 to 4 orders, each from 1 to 1000, for example 2,4.</p>';return}
+ const sA=A.reduce((x,y)=>x*y,1),sB=B.reduce((x,y)=>x*y,1),M=A.map(a=>B.map(b=>gcd(a,b))),cnt=M.reduce((t,r)=>t*r.reduce((x,y)=>x*y,1),1);
+ const gs=M.flat().filter(v=>v>1);
+ let s='<p class="mut"><b>Method.</b> Hom(⊕ Z<sub>m<sub>i</sub></sub>, ⊕ Z<sub>n<sub>j</sub></sub>) ≅ ⊕<sub>i,j</sub> Hom(Z<sub>m<sub>i</sub></sub>, Z<sub>n<sub>j</sub></sub>) ≅ ⊕<sub>i,j</sub> Z<sub>gcd(m<sub>i</sub>, n<sub>j</sub>)</sub>. So |Hom| is the product of all the gcd(m<sub>i</sub>, n<sub>j</sub>). Concretely, a homomorphism is a choice of image a<sub>i</sub> ∈ B for each generator e<sub>i</sub> of A with m<sub>i</sub>·a<sub>i</sub> = 0.</p>'
+  +'<div class="scroll"><table><tr><th>gcd(m<sub>i</sub>, n<sub>j</sub>)</th>'+B.map(b=>"<th>"+zn(b)+"</th>").join("")+"</tr>"+M.map((r,i)=>"<tr><td class='id'>"+zn(A[i])+"</td>"+r.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+"</table></div>"
+  +'<p>'+st("|Hom(A, B)| = "+M.flat().join(" · ")+" = "+cnt,"good")+st("Hom(A, B) ≅ "+(gs.length?gs.map(zn).join(" × "):"trivial group"))+st("|A| = "+sA+", |B| = "+sB)+'</p>';
+ if(sB<=5000&&cnt*sA<=3e6){
+  const allB=tuples(B),opts=A.map(a=>allB.filter(b=>b.every((v,j)=>(a*v)%B[j]==0))),all=[];
+  const rec=(i,cur)=>{if(i==A.length){all.push(cur.slice());return}for(const b of opts[i]){cur.push(b);rec(i+1,cur);cur.pop()}};rec(0,[]);
+  const xs=tuples(A);let inj=0,sur=0,iso=0;const rows=[];
+  for(const im of all){const seen=new Set();let ker=0;
+   for(const x of xs){const y=B.map((bj,j)=>{let t=0;for(let i=0;i<A.length;i++)t+=x[i]*im[i][j];return t%bj});seen.add(y.join());if(y.every(v=>v==0))ker++}
+   const I=ker==1,S=seen.size==sB;inj+=I;sur+=S;iso+=I&&S;if(rows.length<40)rows.push([im,ker,seen.size,I,S])}
+  s+='<p>'+st("enumerated: "+all.length+(all.length==cnt?" ✓":" ✗"),all.length==cnt?"good":"bad")+st("injective: "+inj)+st("surjective: "+sur)+st("isomorphisms: "+iso)+'</p>'
+  +'<div class="scroll" style="max-height:300px"><table><tr><th>images of generators</th><th>|ker|</th><th>|im|</th><th>type</th></tr>'
+  +rows.map(([im,ker,sz,I,S])=>"<tr><td>"+im.map((a,i)=>"e<sub>"+(i+1)+"</sub> ↦ "+tup(a)).join(",  ")+"</td><td>"+ker+"</td><td>"+sz+"</td><td>"+(I&&S?"isomorphism":I?"injective":S?"surjective":sz==1?"trivial":"neither")+"</td></tr>").join("")+"</table></div>"+(all.length>40?'<p class="mut">Showing the first 40 of '+all.length+'.</p>':"")}
+ else s+='<p class="mut">The list is not shown because it is too large; the count above comes from the formula.</p>';
+ o.innerHTML=s}
+function doRing(){
+ const A=pL($("rA").value),B=pL($("rB").value),o=$("o8c");
+ if(!okL(A)||!okL(B)){o.innerHTML='<p class="err">Enter 1 to 4 orders, each from 1 to 1000, for example 12 or 2,3.</p>';return}
+ const idem=B.map(n=>{const e=[];for(let a=0;a<n;a++)if(a*a%n==a)e.push(a);return e});
+ const prod=ls=>{let t=[[]];for(const l of ls){const nt=[];for(const x of t)for(const v of l)nt.push(x.concat(v));t=nt}return t};
+ const cand=A.map(m=>prod(idem.map((e,j)=>e.filter(a=>(m*a)%B[j]==0))));
+ const mulz=(a,b)=>a.every((v,j)=>v*b[j]%B[j]==0),homs=[];
+ const rec=(i,cur)=>{if(i==A.length){homs.push(cur.slice());return}for(const a of cand[i])if(cur.every(c=>mulz(c,a))){cur.push(a);rec(i+1,cur);cur.pop()}};rec(0,[]);
+ const isU=h=>B.every((n,j)=>h.reduce((t,a)=>t+a[j],0)%n==1%n),uni=homs.filter(isU).length;
+ const single=A.length==1&&B.length==1;
+ let s='<p class="mut"><b>Method.</b> '+(single?'A ring homomorphism f : '+zn(A[0])+' → '+zn(B[0])+' is determined by e = f(1). It must satisfy e² = e (e is idempotent) and m·e ≡ 0 (mod n). It is unital exactly when e = 1, which needs n | m.':'Write e<sub>i</sub> for the element of R with 1 in position i and 0 elsewhere. A ring homomorphism is determined by a<sub>i</sub> = f(e<sub>i</sub>), where each a<sub>i</sub> is idempotent, m<sub>i</sub>·a<sub>i</sub> = 0 in S, and a<sub>i</sub>·a<sub>j</sub> = 0 for i ≠ j. It is unital exactly when a<sub>1</sub> + … + a<sub>r</sub> = 1.')+' Idempotents of each factor of S: '+B.map((n,j)=>zn(n)+": {"+idem[j].join(", ")+"}").join("; ")+'.</p>'
+  +'<p>'+st("ring homomorphisms (any f(1)): "+homs.length,"good")+st("unital (f(1) = 1): "+uni,"good")+'</p>'
+  +'<div class="scroll" style="max-height:300px"><table><tr><th>'+(single?"e = f(1)":"images of e<sub>i</sub>")+'</th><th>unital?</th></tr>'
+  +homs.slice(0,40).map(h=>"<tr><td>"+(single?h[0][0]:h.map((a,i)=>"e<sub>"+(i+1)+"</sub> ↦ "+tup(a)).join(",  "))+"</td><td>"+(isU(h)?"yes":"no")+"</td></tr>").join("")+"</table></div>"+(homs.length>40?'<p class="mut">Showing the first 40 of '+homs.length+'.</p>':"");
+ o.innerHTML=s}
+
+doHom();doSign();doIso();doP();doSyCalc();doSyGroup();doPuzzle();doCRT();doBurn();doDH();doLoad5();newQ();doHomZ();doAb();doRing();
+</script><script type="text/plain" id="c-hom-py">
+# Requires: pip install sympy   (the pure-Python parts need nothing)
+# ---------- Homomorphisms: pure Python ----------
+from math import gcd
+
+def is_hom(m, n, k):
+    """Is f : Z_m -> Z_n, x -> k*x (mod n) a well-defined homomorphism?"""
+    f = lambda x: (k * x) % n
+    return all(f((a + b) % m) == (f(a) + f(b)) % n
+               for a in range(m) for b in range(m))
+
+def hom_report(m, n, k):
+    f = lambda x: (k * x) % n
+    ker = [x for x in range(m) if f(x) == 0]
+    img = sorted({f(x) for x in range(m)})
+    print(f"f: Z{m} -> Z{n}, x -> {k}x   homomorphism? {is_hom(m, n, k)}")
+    print("ker f =", ker, "  im f =", img)
+    print("First Isomorphism Theorem:", m, "/", len(ker), "=", m // len(ker),
+          "== |im f| =", len(img))
+
+hom_report(12, 18, 3)
+print("number of homomorphisms Z12 -> Z18 =", gcd(12, 18))
+print("k values:", [k for k in range(18) if is_hom(12, 18, k)])
+
+# ---------- Homomorphisms: SymPy (sign map S4 -> Z2) ----------
+from sympy.combinatorics import SymmetricGroup, CyclicGroup
+from sympy.combinatorics.homomorphisms import homomorphism
+
+S4, Z2 = SymmetricGroup(4), CyclicGroup(2)
+a = Z2.generators[0]
+sign = homomorphism(S4, Z2, S4.generators, [a, a])   # both generators are odd
+K = sign.kernel()
+print("|ker sign| =", K.order(), " |im sign| =", sign.image().order())
+print("is injective?", sign.is_injective(), " is surjective?", sign.is_surjective())
+
+# ---- Output when run ----
+# f: Z12 -> Z18, x -> 3x   homomorphism? True
+# ker f = [0, 6]   im f = [0, 3, 6, 9, 12, 15]
+# First Isomorphism Theorem: 12 / 2 = 6 == |im f| = 6
+# number of homomorphisms Z12 -> Z18 = 6
+# k values: [0, 3, 6, 9, 12, 15]
+# |ker sign| = 12  |im sign| = 2
+# is injective? False  is surjective? True
+</script>
+<script type="text/plain" id="c-hom-ma">
+# Homomorphisms in Maple.
+# NOTE: written for Maple's GroupTheory package but not run in the environment that
+# prepared this page. If a command name differs in your version, see ?GroupTheory.
+
+# ---- Part 1: f : Z_m -> Z_n, x -> k*x  (no package needed) ----
+isHom := proc(m, n, k)
+  local a, b;
+  for a from 0 to m-1 do
+    for b from 0 to m-1 do
+      if irem(k*irem(a+b, m), n) <> irem(k*a + k*b, n) then return false end if:
+    end do:
+  end do:
+  return true:
+end proc:
+
+isHom(12, 18, 3);                      # true
+isHom(12, 18, 2);                      # false
+f := x -> irem(3*x, 18):
+ker := select(x -> f(x) = 0, [seq(i, i = 0 .. 11)]);   # [0, 6]
+img := {seq(f(i), i = 0 .. 11)};                       # {0, 3, 6, 9, 12, 15}
+nops(ker) * nops(img);                 # 12 = |G|   (First Isomorphism Theorem)
+igcd(12, 18);                          # 6 homomorphisms Z12 -> Z18
+
+# ---- Part 2: the sign map S4 -> {1, -1} ----
+with(GroupTheory):
+G := SymmetricGroup(4):
+sgn := proc(g, n)
+  local L, i, j, c;
+  L := convert(g, 'permlist', n);
+  c := 0;
+  for i to n do
+    for j from i+1 to n do
+      if L[i] > L[j] then c := c + 1 end if:
+    end do:
+  end do:
+  return (-1)^c:
+end proc:
+els := Elements(G):
+ker := select(g -> sgn(g, 4) = 1, els):
+nops(ker);                             # 12 = |A4|, the kernel
+GroupOrder(G) / nops(ker);             # 2 = |image|
+IsNormal(AlternatingGroup(4), G);      # true: kernels are normal
+</script>
+<script type="text/plain" id="c-iso-py">
+# Requires: pip install sympy   (the pure-Python parts need nothing)
+# ---------- Isomorphism theorems in Z_n: pure Python ----------
+from math import gcd
+
+def sub(n, d):                      # the subgroup <d> of Z_n
+    return {x % n for x in range(0, n, d)}
+
+n, d1, d2 = 36, 4, 6
+H, K = sub(n, d1), sub(n, d2)
+HK = {(a + b) % n for a in H for b in K}
+HiK = H & K
+print("H+K = <gcd> :", HK == sub(n, gcd(d1, d2)))
+print("H∩K = <lcm> :", HiK == sub(n, d1 * d2 // gcd(d1, d2)))
+print("2nd theorem  |H/(H∩K)| =", len(H) // len(HiK), " |(H+K)/K| =", len(HK) // len(K))
+
+# 3rd theorem needs K <= H, i.e. d1 | d2
+n, d1, d2 = 36, 4, 12
+H, K = sub(n, d1), sub(n, d2)
+print("3rd theorem  |(G/K)/(H/K)| =", (n // len(K)) // (len(H) // len(K)), " |G/H| =", n // len(H))
+
+# ---------- Isomorphism theorems in S4: SymPy ----------
+from sympy.combinatorics import SymmetricGroup, AlternatingGroup, PermutationGroup, Permutation
+
+G = SymmetricGroup(4)
+V4 = PermutationGroup([Permutation([[0, 1], [2, 3]]), Permutation([[0, 2], [1, 3]])])
+S3 = PermutationGroup([Permutation([[0, 1]], size=4), Permutation([[0, 1, 2]], size=4)])  # fixes 3
+A4 = AlternatingGroup(4)
+
+print("V4 normal in S4?", V4.is_normal(G))
+inter = set(S3.generate()) & set(V4.generate())                # H ∩ K as a set of permutations
+HK_order = S3.order() * V4.order() // len(inter)               # |HK| = |H||K| / |H ∩ K|
+print("2nd: |H∩K| =", len(inter), " |HK| =", HK_order, " |H/(H∩K)| =", S3.order() // len(inter),
+      " |HK/K| =", HK_order // V4.order())
+print("3rd: V4 <= A4 <= S4 :", V4.is_subgroup(A4) and A4.is_subgroup(G))
+print("     |(G/K)/(H/K)| =", (G.order() // V4.order()) // (A4.order() // V4.order()),
+      " |G/A4| =", G.order() // A4.order())
+
+# ---- Output when run ----
+# H+K = <gcd> : True
+# H∩K = <lcm> : True
+# 2nd theorem  |H/(H∩K)| = 3  |(H+K)/K| = 3
+# 3rd theorem  |(G/K)/(H/K)| = 4  |G/H| = 4
+# V4 normal in S4? True
+# 2nd: |H∩K| = 1  |HK| = 24  |H/(H∩K)| = 6  |HK/K| = 6
+# 3rd: V4 <= A4 <= S4 : True
+#      |(G/K)/(H/K)| = 2  |G/A4| = 2
+</script>
+<script type="text/plain" id="c-iso-ma">
+# Isomorphism theorems in Maple.
+# NOTE: written for Maple's GroupTheory package but not run in the environment that
+# prepared this page. If a command name differs in your version, see ?GroupTheory.
+
+# ---- Part 1: subgroups <d1>, <d2> of Z_n (no package needed) ----
+subZ := (n, d) -> {seq(d*i, i = 0 .. n/d - 1)}:     # the subgroup <d>, d | n
+n := 36:  d1 := 4:  d2 := 6:
+H := subZ(n, d1):   K := subZ(n, d2):
+HK := {seq(seq(irem(a + b, n), a in H), b in K)}:
+evalb(HK = subZ(n, igcd(d1, d2)));                  # true : <d1> + <d2> = <gcd>
+evalb(H intersect K = subZ(n, ilcm(d1, d2)));       # true : <d1> ∩ <d2> = <lcm>
+nops(H)/nops(H intersect K),  nops(HK)/nops(K);     # 3, 3 : second isomorphism theorem
+
+# third theorem: K <= H <= G  (needs d1 | d2)
+d1 := 4:  d2 := 12:
+(n/d2) / ((n/d1)/(n/d2)) ;  n/(n/d1);               # |(G/K)/(H/K)| = 4 = |G/H|
+
+# ---- Part 2: S3, V4 and A4 inside S4 ----
+with(GroupTheory):
+G  := SymmetricGroup(4):
+V4 := Group(Perm([[1,2],[3,4]]), Perm([[1,3],[2,4]])):    # Klein four-group
+S3 := Group(Perm([[1,2]]), Perm([[1,2,3]])):               # permutations fixing 4
+A4 := AlternatingGroup(4):
+IsNormal(V4, G);                                           # true
+inter := nops(Elements(S3) intersect Elements(V4));        # 1
+HK    := GroupOrder(S3) * GroupOrder(V4) / inter;          # 24
+GroupOrder(S3)/inter,  HK/GroupOrder(V4);                  # 6, 6 : S3 ≅ S4/V4 (orders agree)
+(GroupOrder(G)/GroupOrder(V4)) / (GroupOrder(A4)/GroupOrder(V4)),  GroupOrder(G)/GroupOrder(A4);   # 2, 2
+</script>
+<script type="text/plain" id="c-pgrp-py">
+# Requires: pip install sympy   (the pure-Python parts need nothing)
+# ---------- p-groups: pure Python ----------
+def prime_power(N):
+    """Return (p, k) if N = p^k with p prime, else None."""
+    if N < 2: return None
+    p = next(q for q in range(2, N + 1) if N % q == 0)
+    k = 0
+    while N % p == 0:
+        N //= p; k += 1
+    return (p, k) if N == 1 else None
+
+print(prime_power(8), prime_power(12), prime_power(81))
+
+# dihedral group D_n (order 2n): elements (k, f) mean r^k s^f
+def dihedral(n):
+    els = [(k, f) for f in range(2) for k in range(n)]
+    mul = lambda a, b: ((a[0] + (-b[0] if a[1] else b[0])) % n, a[1] ^ b[1])
+    return els, mul
+
+def centre_and_classes(els, mul):
+    inv = {a: next(b for b in els if mul(a, b) == (0, 0)) for a in els}
+    centre = [a for a in els if all(mul(a, g) == mul(g, a) for g in els)]
+    seen, classes = set(), []
+    for x in els:
+        if x in seen: continue
+        c = {mul(mul(g, x), inv[g]) for g in els}
+        seen |= c; classes.append(sorted(c))
+    return centre, classes
+
+els, mul = dihedral(4)                       # D4, order 8 = 2^3
+Z, cl = centre_and_classes(els, mul)
+sizes = sorted(len(c) for c in cl)
+print("|G| =", len(els), " |Z(G)| =", len(Z), " class sizes:", sizes)
+print("class equation:", len(els), "=", len(Z), "+", sum(s for s in sizes if s > 1))
+print("2 divides |Z(G)|:", len(Z) % 2 == 0)
+
+# ---------- p-groups: SymPy ----------
+from sympy.combinatorics import DihedralGroup
+G = DihedralGroup(8)                          # SymPy's D_n has order 2n, so this is order 16
+print("order", G.order(), " center order", G.center().order())
+print("nilpotent:", G.is_nilpotent, " solvable:", G.is_solvable)
+print("lower central series orders:", [H.order() for H in G.lower_central_series()])
+print("conjugacy class sizes:", sorted(len(c) for c in G.conjugacy_classes()))
+
+# ---- Output when run ----
+# (2, 3) None (3, 4)
+# |G| = 8  |Z(G)| = 2  class sizes: [1, 1, 2, 2, 2]
+# class equation: 8 = 2 + 6
+# 2 divides |Z(G)|: True
+# order 16  center order 2
+# nilpotent: True  solvable: True
+# lower central series orders: [16, 4, 2, 1]
+# conjugacy class sizes: [1, 1, 2, 2, 2, 4, 4]
+</script>
+<script type="text/plain" id="c-pgrp-ma">
+# p-groups in Maple.
+# NOTE: written for Maple's GroupTheory package but not run in the environment that
+# prepared this page. If a command name differs in your version, see ?GroupTheory.
+
+# ---- Is |G| a prime power? (no package needed) ----
+isPPower := proc(N)
+  local f;
+  f := ifactors(N)[2];
+  return evalb(nops(f) = 1):
+end proc:
+isPPower(8), isPPower(12), isPPower(81);       # true, false, true
+
+# ---- Centre and class equation of D4 (order 8) ----
+with(GroupTheory):
+G := DihedralGroup(4):                          # order 2n = 8
+GroupOrder(G);                                  # 8
+Z := Center(G):
+GroupOrder(Z);                                  # 2  (non-trivial, as the theorem says)
+els := [Elements(G)]:
+classes := {seq({seq(g . x . g^(-1), g in els)}, x in els)}:
+sort(map(nops, [op(classes)]));                 # [1, 1, 2, 2, 2]   8 = 2 + 6
+IsNilpotent(G), IsSolvable(G);                  # true, true  (p-groups are nilpotent)
+
+# ---- A group of order 14 is not a p-group: trivial centre for D7 ----
+GroupOrder(Center(DihedralGroup(7)));           # 1
+</script>
+<script type="text/plain" id="c-sylow-py">
+# Requires: pip install sympy   (the pure-Python parts need nothing)
+# ---------- Sylow counting: pure Python (works for any order N) ----------
+def factorint(n):
+    f, p = {}, 2
+    while p * p <= n:
+        while n % p == 0:
+            f[p] = f.get(p, 0) + 1; n //= p
+        p += 1
+    if n > 1: f[n] = f.get(n, 0) + 1
+    return f
+
+def possible_np(N):
+    """Sylow 3: n_p = 1 (mod p) and n_p divides m = N / p^a."""
+    out = {}
+    for p, a in factorint(N).items():
+        m = N // p**a
+        out[p] = [d for d in range(1, m + 1) if m % d == 0 and d % p == 1]
+    return out
+
+for N in (15, 12, 30, 56):
+    print(N, possible_np(N))
+
+def elements_of_order_p_if_not_normal(N):
+    """If every Sylow p-subgroup (|P| = p) is non-normal, G has >= n_p*(p-1) elements of order p."""
+    tot = 1
+    for p, a in factorint(N).items():
+        if a == 1:
+            tot += min(d for d in possible_np(N)[p] if d > 1) * (p - 1)
+    return tot
+
+print("order 30: at least", elements_of_order_p_if_not_normal(30), "elements > 30  => not simple")
+
+# ---------- Sylow subgroups of a real group: SymPy ----------
+from sympy.combinatorics import SymmetricGroup, AlternatingGroup, PermutationGroup
+
+def sylow_report(G, p):
+    P = G.sylow_subgroup(p)
+    elems = list(G.generate())
+    conj = set()
+    for g in elems:
+        gens = [g**-1 * x * g for x in P.generators]       # g^-1 P g
+        conj.add(frozenset(PermutationGroup(gens).generate()))
+    print(f"|G| = {G.order()}, Sylow {p}-subgroups have order {P.order()}, n_{p} = {len(conj)}",
+          "(normal)" if len(conj) == 1 else "(not normal)")
+
+for G, name in ((SymmetricGroup(4), "S4"), (AlternatingGroup(4), "A4"), (AlternatingGroup(5), "A5")):
+    print(name)
+    for p in (2, 3, 5):
+        if G.order() % p == 0:
+            sylow_report(G, p)
+
+# ---- Output when run ----
+# 15 {3: [1], 5: [1]}
+# 12 {2: [1, 3], 3: [1, 4]}
+# 30 {2: [1, 3, 5, 15], 3: [1, 10], 5: [1, 6]}
+# 56 {2: [1, 7], 7: [1, 8]}
+# order 30: at least 48 elements > 30  => not simple
+# S4
+# |G| = 24, Sylow 2-subgroups have order 8, n_2 = 3 (not normal)
+# |G| = 24, Sylow 3-subgroups have order 3, n_3 = 4 (not normal)
+# A4
+# |G| = 12, Sylow 2-subgroups have order 4, n_2 = 1 (normal)
+# |G| = 12, Sylow 3-subgroups have order 3, n_3 = 4 (not normal)
+# A5
+# |G| = 60, Sylow 2-subgroups have order 4, n_2 = 5 (not normal)
+# |G| = 60, Sylow 3-subgroups have order 3, n_3 = 10 (not normal)
+# |G| = 60, Sylow 5-subgroups have order 5, n_5 = 6 (not normal)
+</script>
+<script type="text/plain" id="c-sylow-ma">
+# Sylow theorems in Maple.
+# NOTE: written for Maple's GroupTheory package but not run in the environment that
+# prepared this page. If a command name differs in your version, see ?GroupTheory.
+
+# ---- Part 1: possible n_p from the order alone (no package needed) ----
+possibleNp := proc(N)
+  local f, p, a, m;
+  for f in ifactors(N)[2] do
+    p := f[1];  a := f[2];  m := N / p^a;
+    printf("p = %d : n_p in %a\n", p,
+           select(d -> irem(d, p) = 1, numtheory:-divisors(m)));
+  end do:
+end proc:
+possibleNp(30);     # p=2: {1,3,5,15}   p=3: {1,10}   p=5: {1,6}
+possibleNp(56);     # p=2: {1,7}        p=7: {1,8}
+possibleNp(15);     # p=3: {1}          p=5: {1}   -> cyclic
+
+# ---- Part 2: count Sylow p-subgroups of a real group via n_p = [G : N_G(P)] ----
+with(GroupTheory):
+for G in [SymmetricGroup(4), AlternatingGroup(4), AlternatingGroup(5)] do
+  for f in ifactors(GroupOrder(G))[2] do
+    p  := f[1];
+    P  := SylowSubgroup(p, G);
+    np := GroupOrder(G) / GroupOrder(Normalizer(P, G));
+    # if your version expects Normalizer(G, P), swap the two arguments
+    printf("|G| = %d, p = %d, |P| = %d, n_p = %d\n", GroupOrder(G), p, GroupOrder(P), np);
+  end do:
+end do:
+# expected n_p:  S4: n2=3, n3=4   A4: n2=1, n3=4   A5: n2=5, n3=10, n5=6
+</script>
+<script>
+/* ---------- Tab 9 (code) and Tab 10 (book exercises) ---------- */
+const CODE_TOPICS=[["hom","Homomorphisms"],["iso","Isomorphism theorems"],["pgrp","p-groups"],["sylow","Sylow theorems"]];
+const codeState={t:"hom",l:"py"};
+function showCode(){
+ document.querySelectorAll("#ct button").forEach(b=>b.classList.toggle("on",b.dataset.v==codeState.t));
+ document.querySelectorAll("#cl button").forEach(b=>b.classList.toggle("on",b.dataset.v==codeState.l));
+ const src=$("c-"+codeState.t+"-"+codeState.l);
+ $("codebox").textContent=src?src.textContent.replace(/^\n/,""):"";
+ $("copyres").textContent="";
+}
+function copyCode(){
+ const t=$("codebox").textContent;
+ const done=()=>{$("copyres").textContent="Copied."};
+ const fail=()=>{const r=document.createRange();r.selectNodeContents($("codebox"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("copyres").textContent="Press Ctrl+C to copy the selected code."};
+ try{navigator.clipboard.writeText(t).then(done,fail)}catch(e){fail()}
+}
+$("ct").innerHTML=CODE_TOPICS.map(([k,n])=>'<button data-v="'+k+'">'+n+'</button>').join("");
+$("cl").innerHTML='<button data-v="py">Python</button><button data-v="ma">Maple</button>';
+document.querySelectorAll("#ct button").forEach(b=>b.onclick=()=>{codeState.t=b.dataset.v;showCode()});
+document.querySelectorAll("#cl button").forEach(b=>b.onclick=()=>{codeState.l=b.dataset.v;showCode()});
+
+/* Exercises. Section and exercise numbers refer to Fraleigh and Brand, A First Course in
+   Abstract Algebra, 8th edition. Wording below is a paraphrase; hints are original. */
+const EX=[
+/* ---- Homomorphisms ---- */
+{t:"hom",ref:"§8, Ex. 1–10",k:"Compute",q:"Decide for each of ten given maps whether it is a group homomorphism. They include remainder-mod-2 maps from Z10 and from Z9 into Z2, the absolute-value map on nonzero rationals, a map from D4 to Z4, and maps on additive groups of functions and of matrices (integral, determinant, trace).",h:"Test φ(ab) = φ(a)φ(b). One counterexample disproves it; otherwise also check the properties of Theorem 8.5. For Z_m → Z_n, x ↦ kx, the criterion is n | m·k.",go:{tab:"t1",fn:"setH",a:[9,2,1],label:"Test Z9 → Z2 (x ↦ x)"}},
+{t:"hom",ref:"§8, Ex. 11–16",k:"Compute",q:"Find the kernel of a homomorphism that is specified only by the images of generators (maps out of Z or Z × Z into Z8, Z, Z × Z), and the kernel of differentiation on the group of differentiable functions.",h:"For maps out of Z × Z use φ(a, b) = a·φ(1,0) + b·φ(0,1); the kernel is the set of integer solutions of φ(a, b) = 0.",go:{tab:"t8",fn:"setHZ",a:[12,18],label:"Hom(Z12, Z18) in Tab 8"}},
+{t:"hom",ref:"§8, Ex. 35",k:"Theory",q:"If a lies in the kernel of φ : G → G′, show that g a g⁻¹ lies in the kernel for every g in G.",h:"Apply φ to g a g⁻¹ and use φ(a) = e′."},
+{t:"hom",ref:"§8, Ex. 36",k:"Theory",q:"Prove that a homomorphism is one-to-one exactly when its kernel is trivial.",h:"Use φ(a) = φ(b) ⇔ φ(a b⁻¹) = e′ (compare Ex. 37)."},
+{t:"hom",ref:"§8, Ex. 37–38",k:"Theory",q:"Show φ(a) = φ(b) if and only if a⁻¹b is in Ker φ. Then, for an onto homomorphism from a finite group, show all fibres φ⁻¹[{b}] have the same size, and conclude that if |G| is prime then φ is an isomorphism or G′ is trivial.",h:"Fibres are cosets of the kernel. Lagrange gives |Ker φ| ∈ {1, |G|} when |G| is prime."},
+{t:"hom",ref:"§8, Ex. 39–40",k:"Theory",q:"Show a composition of homomorphisms is a homomorphism. Show that φ[G] is abelian if and only if every commutator x y x⁻¹ y⁻¹ is in Ker φ.",h:"For the second part, φ(x y x⁻¹ y⁻¹) = e′ ⇔ φ(x) φ(y) = φ(y) φ(x)."},
+{t:"hom",ref:"§8, Ex. 43",k:"Theory",q:"For every subgroup H of S_n (n ≥ 2), show that either all permutations in H are even or exactly half are even.",h:"Restrict the sign homomorphism to H. Its kernel is H ∩ A_n, which has index 1 or 2 in H.",go:{tab:"t1",fn:"doSign",a:[],label:"See the sign map"}},
+{t:"hom",ref:"§12, Ex. 24–25",k:"Theory",q:"For groups G1 and G2, show that the projection (a, b) ↦ a and the map (a, b) ↦ (a, e) are homomorphisms, find each kernel, and show the quotient of the product by the kernel is isomorphic to G1.",h:"Check the homomorphism property componentwise, then apply the Fundamental Homomorphism Theorem (12.14)."},
+{t:"hom",ref:"§12, Ex. 31",k:"Theory",q:"Evaluation homomorphism: on the additive group of all real functions, φ_c(f) = f(c). Show it is a homomorphism, find its kernel, identify the coset containing the constant function 1, and find a familiar group isomorphic to F / Ker φ_c.",h:"φ_c is onto ℝ (use constant functions). Then F / Ker φ_c ≅ ℝ by the Fundamental Homomorphism Theorem."},
+{t:"hom",ref:"§12, Ex. 41–42",k:"Theory",q:"If φ : G → G′ is a homomorphism and φ[H] ⊆ H′ for normal subgroups H, H′, show φ induces a homomorphism G/H → G′/H′. Also use the determinant to show the n × n real matrices with determinant ±1 form a normal subgroup of GL(n, ℝ).",h:"Define φ*(gH) = φ(g)H′ and check it is well defined. For the matrices, they are the preimage of {1, −1} under det."},
+{t:"hom",ref:"§13, Ex. 37–38",k:"Theory",q:"Let φ : G → G′ be a homomorphism. Show the image of a normal subgroup of G is normal in φ[G], and the preimage of a normal subgroup of G′ is normal in G.",h:"Conjugate inside φ[G] by φ(g) and use that φ respects products and inverses."},
+/* ---- Isomorphism theorems ---- */
+{t:"iso",ref:"§12, Ex. 1–8",k:"Compute",q:"Find the order of a given factor group, such as Z6/⟨3⟩, (Z4 × Z2)/⟨(2,1)⟩, (Z3 × Z6)/⟨(1,1)⟩ or (Z50 × Z15)/⟨(15,15)⟩.",h:"|G/N| = |G| / |N|. The order of ⟨(a, b)⟩ is the lcm of the orders of a and b."},
+{t:"iso",ref:"§12, Ex. 9–15",k:"Compute",q:"Find the order of an element in a factor group, for example 5 + ⟨4⟩ in Z12/⟨4⟩ or (2,1) + ⟨(1,1)⟩ in (Z3 × Z6)/⟨(1,1)⟩.",h:"The order of g + N is the smallest k > 0 with k·g in N."},
+{t:"iso",ref:"§13, Ex. 1–14",k:"Compute",q:"Classify factor groups of finitely generated abelian groups, such as (Z2 × Z4)/⟨(0,1)⟩, (Z2 × Z4)/⟨(0,2)⟩, (Z × Z)/⟨(0,1)⟩ and (Z × Z × Z)/⟨(1,1,1)⟩.",h:"Compute the order and element orders, or build a surjection onto a candidate and use the Fundamental Homomorphism Theorem."},
+{t:"iso",ref:"§13, Ex. 22–23",k:"Compute",q:"Let F be the additive group of real functions and K the constant functions; find a subgroup of F isomorphic to F/K. Do the multiplicative analogue with F* and K*.",h:"Try f ↦ f − f(0) for the additive case and f ↦ f / f(0) for the multiplicative case. Find the kernels."},
+{t:"iso",ref:"§13, Ex. 26–29",k:"Compute",q:"With U the circle group, compute U/z0U for z0 in U, identify U/⟨−1⟩ and U/⟨ζ_n⟩, and identify the additive group ℝ/ℤ.",h:"Use z ↦ z^n for U/⟨ζ_n⟩ and t ↦ e^{2πit} for ℝ/ℤ. For z0U, ask whether it is a proper subset."},
+{t:"iso",ref:"§16, Ex. 1",k:"Compute",q:"Let φ : Z12 → Z3 be the homomorphism with φ(1) = 2. Find the kernel K, list the cosets of K in Z12, and give the correspondence μ between Z12/K and Z3 from Theorem 16.2.",h:"K = ⟨3⟩. The coset k + K maps to φ(k).",go:{tab:"t1",fn:"setH",a:[12,3,2],label:"Run this map"}},
+{t:"iso",ref:"§16, Ex. 2",k:"Compute",q:"Let φ : Z18 → Z12 be the homomorphism with φ(1) = 10. Find the kernel, list the cosets of K in Z18, find φ[Z18], and give the correspondence between Z18/K and φ[Z18].",h:"|im φ| = 12 / gcd(12, 10) and |K| = 18 / |im φ|.",go:{tab:"t1",fn:"setH",a:[18,12,10],label:"Run this map"}},
+{t:"iso",ref:"§16, Ex. 3",k:"Compute",q:"In Z24 let H = ⟨4⟩ and N = ⟨6⟩. List HN and H ∩ N, the cosets in HN/N and in H/(H ∩ N), and the correspondence from the proof of the Second Isomorphism Theorem.",h:"HN = ⟨gcd(4,6)⟩ and H ∩ N = ⟨lcm(4,6)⟩. Both quotients have the same order.",go:{tab:"t2",fn:"setI",a:[24,4,6],label:"Open in Tab 2"}},
+{t:"iso",ref:"§16, Ex. 4",k:"Compute",q:"Repeat the previous task in the dihedral group D6, with N the six-element normal subgroup {i, μ, ρ², μρ², ρ⁴, μρ⁴} and H = ⟨ρ⟩.",h:"Check N is normal. Then H ∩ N = ⟨ρ²⟩ and HN is the whole group. Compare H/(H ∩ N) with HN/N."},
+{t:"iso",ref:"§16, Ex. 5",k:"Compute",q:"In Z24 let H = ⟨4⟩ and K = ⟨8⟩. List the cosets in G/H, G/K, H/K and (G/K)/(H/K), and give the correspondence from the proof of the Third Isomorphism Theorem.",h:"A coset of H/K in G/K is a union of cosets of K that together form one coset of H.",go:{tab:"t2",fn:"setI",a:[24,4,8],label:"Open in Tab 2"}},
+{t:"iso",ref:"§16, Ex. 6",k:"Compute",q:"Repeat the previous exercise for the dihedral group D8 with H = ⟨ρ²⟩ and K = ⟨ρ⁴⟩.",h:"Every subgroup of the rotation group ⟨ρ⟩ is normal in D8, because conjugating by a reflection sends ρ^k to ρ^−k. Then proceed as in Ex. 5.",go:{tab:"t5",fn:"pre5",a:["dn","8"],label:"Load D8 in Tab 5"}},
+{t:"iso",ref:"§16, Ex. 7",k:"Theory",q:"Prove directly from the definition of normality that if N is normal in G and H is a subgroup of G, then H ∩ N is normal in H.",h:"Take h in H and x in H ∩ N. Then h x h⁻¹ is in N (normality) and in H (closure)."},
+{t:"iso",ref:"§16, Ex. 8",k:"Theory",q:"Let H < K < L be normal subgroups of G, and put A = G/H, B = K/H, C = L/H. Show B and C are normal in A with B < C, and identify (A/B)/(C/B).",h:"Apply the Third Isomorphism Theorem twice."},
+{t:"iso",ref:"§16, Ex. 9",k:"Theory",q:"If K and L are normal subgroups with KL = G and K ∩ L = {e}, show G/K ≅ L and G/L ≅ K.",h:"Map L → G/K by l ↦ lK and check it is an isomorphism (Second Isomorphism Theorem)."},
+{t:"iso",ref:"§16, Ex. 10",k:"Theory",q:"Use an isomorphism theorem to show that if a divides b, then |aZ / bZ| = b/a.",h:"Think of aZ ≅ Z via ax ↦ x. Then bZ corresponds to (b/a)Z."},
+{t:"iso",ref:"§13, Ex. 42–45",k:"Theory",q:"Show HN is a subgroup when N is normal, and NM is normal when both are normal. If H, K are normal with H ∩ K = {e}, show elements of H commute with elements of K. If also HK = G, show G ≅ H × K.",h:"Look at the commutator h k h⁻¹ k⁻¹, which lies in both H and K."},
+/* ---- p-groups ---- */
+{t:"pgrp",ref:"§14, Ex. 4–5",k:"Compute",q:"Theorem 14.24 says a finite p-group has a non-trivial centre. Find the centre of the dihedral group D8 and the centre of D7.",h:"A half-turn rotation is central when the polygon has an even number of sides. D7 has order 14, which is not a prime power.",go:{tab:"t3",fn:"pre3",a:["dn","8",2],label:"Analyse D8 (order 16)"}},
+{t:"pgrp",ref:"§14, Ex. 9–11",k:"Compute",q:"List the possible orbit sizes when a group of order 3 acts on a 6-element set, a group of order 9 acts on a 10-element set, and a group of order 8 acts on a 10-element set.",h:"Each orbit size divides |G|, and the sizes add up to |X|. Compare with |X| ≡ |X_G| (mod p) from Theorem 14.19."},
+{t:"pgrp",ref:"§14, Ex. 29",k:"Theory",q:"If |G| = p³, show |Z(G)| is either p or p³, and give an example of each case.",h:"If |Z(G)| = p², then G/Z(G) is cyclic, so G is abelian. Examples: Q8 (or D4) for p = 2, and a cyclic group for p³.",go:{tab:"t3",fn:"pre3",a:["q8","1",2],label:"Analyse Q8"}},
+{t:"pgrp",ref:"§14, Ex. 30",k:"Theory",q:"For a prime p, prove that a finite group is a p-group if and only if its order is p^n for some n ≥ 0.",h:"One direction is Lagrange. For the other, use Cauchy's theorem: another prime dividing |G| would give an element of that order."},
+{t:"pgrp",ref:"§14, Ex. 31",k:"Theory",q:"Let G act on its own subgroups by conjugation. Characterise normal subgroups in terms of the isotropy subgroup G_H and in terms of the orbit of H.",h:"H is normal exactly when its orbit has one element, equivalently when G_H = G."},
+{t:"pgrp",ref:"§17, Ex. 9",k:"Concept",q:"The statement “a p-group is a group in which every element has order p” is a faulty definition. Correct it.",h:"The orders of elements only have to be powers of p, not equal to p."},
+{t:"pgrp",ref:"§17, Ex. 13(c), 13(g)",k:"Concept",q:"Is every group of order p³ abelian? Does every group of 125 elements contain at least 5 elements that commute with everything?",h:"Look at D4 and Q8. For the second part use p | |Z(G)|, so |Z(G)| ≥ 5."},
+{t:"pgrp",ref:"§17, Ex. 23",k:"Theory",q:"Show a group of order p^n has normal subgroups H_i with |H_i| = p^i and H_i < H_{i+1} for 0 ≤ i < n.",h:"Induct on n. Take a subgroup of order p inside the non-trivial centre, then pass to the quotient."},
+{t:"pgrp",ref:"§17, Ex. 24",k:"Theory",q:"If P is a normal p-subgroup of a finite group G, show P lies in every Sylow p-subgroup of G.",h:"P is inside some Sylow p-subgroup Q (Ex. 18). Every other Sylow p-subgroup is gQg⁻¹, which contains gPg⁻¹ = P."},
+{t:"pgrp",ref:"§18, Ex. 32",k:"Theory",q:"Prove that every finite p-group is solvable.",h:"Use the chain of normal subgroups from §17 Ex. 23. Each factor has order p, so it is abelian."},
+{t:"pgrp",ref:"§13, Ex. 39–40",k:"Theory",q:"Show that if G/Z(G) is cyclic then G is abelian, and conclude a non-abelian group of order pq has trivial centre.",h:"|Z(G)| divides pq, so it is 1, p, q or pq. Rule out p and q using the first part."},
+/* ---- Sylow ---- */
+{t:"sylow",ref:"§17, Ex. 1–2",k:"Compute",q:"Find the order of a Sylow 3-subgroup of a group of order 12, and of a group of order 54.",h:"It is the largest power of 3 dividing the order."},
+{t:"sylow",ref:"§17, Ex. 3–4",k:"Compute",q:"Using only Theorem 17.7, list the possible numbers of Sylow subgroups of a group of order 24 (for p = 2), and of a group of order 255 = 3·5·17 (for p = 3 and p = 5).",h:"n_p divides |G|/p^a and n_p ≡ 1 (mod p). Check your lists with the calculator.",go:{tab:"t4",fn:"setS",a:[255],label:"Compute for 255"}},
+{t:"sylow",ref:"§17, Ex. 5–6",k:"Compute",q:"Find all Sylow 3-subgroups of S4 and show they are conjugate. Find two Sylow 2-subgroups of S4 and show they are conjugate.",h:"Sylow 3-subgroups are generated by 3-cycles. Sylow 2-subgroups have order 8 and are copies of D4.",go:{tab:"t4",fn:"pre4",a:["sn","4"],label:"Sylow subgroups of S4"}},
+{t:"sylow",ref:"§17, Ex. 7–8",k:"Compute",q:"Determine for which n ≤ 20 every group of order n is abelian, and for which every group of order n is cyclic.",h:"Use the Sylow counts for orders pq, and the facts about orders p and p². Check the small cases (6, 10, 12, 14, 18, 20) for non-abelian examples."},
+{t:"sylow",ref:"§17, Ex. 10–11",k:"Concept",q:"Correct the faulty definitions of the normalizer N[H] (as a set of inner automorphisms) and of a Sylow p-subgroup (as the largest subgroup whose order is a power of p).",h:"N[H] = {g ∈ G : gHg⁻¹ = H}. A Sylow p-subgroup is a maximal p-subgroup, which is also of order p^a where p^a is the full power dividing |G|."},
+{t:"sylow",ref:"§17, Ex. 12–13",k:"Concept",q:"True or false statements on Sylow theory: conjugacy of Sylow subgroups, normalizers, groups of order 15, 21, 42, 102, 159, 1128, and the list of simple groups.",h:"Decide each one by counting: find the possible n_p and check whether a normal Sylow subgroup is forced.",go:{tab:"t4",fn:"setS",a:[42],label:"Compute for 42"}},
+{t:"sylow",ref:"§17, Ex. 14, 17",k:"Theory",q:"Show N[H] is a subgroup of G without using Theorem 14.13. For a Sylow subgroup P, show N[N[P]] = N[P].",h:"For the second part, P is the only Sylow p-subgroup of N[N[P]] (it is normal there), then use conjugacy."},
+{t:"sylow",ref:"§17, Ex. 15",k:"Theory",q:"If |G| is divisible by two distinct primes and G has exactly one Sylow p-subgroup, show that subgroup is normal and G is not simple.",h:"A conjugate of the unique Sylow subgroup is itself. Then P is proper and non-trivial."},
+{t:"sylow",ref:"§17, Ex. 16",k:"Theory",q:"Show every group of order 45 has a normal subgroup of order 9.",h:"n_3 divides 5 and is ≡ 1 (mod 3).",go:{tab:"t4",fn:"setS",a:[45],label:"Compute for 45"}},
+{t:"sylow",ref:"§17, Ex. 18",k:"Theory",q:"Let H be any p-subgroup of a finite group G and P a Sylow p-subgroup. Show gHg⁻¹ ⊆ P for some g.",h:"Let H act on the left cosets G/P. Since p does not divide |G/P|, Theorem 14.19 gives a fixed coset."},
+{t:"sylow",ref:"§17, Ex. 19",k:"Theory",q:"Show every group of order 35³ has a normal subgroup of order 125.",h:"n_5 divides 7³ = 343 and is ≡ 1 (mod 5). Test the divisors 1, 7, 49, 343."},
+{t:"sylow",ref:"§17, Ex. 20",k:"Theory",q:"Show there is no simple group of order 255 = 3·5·17.",h:"n_17 divides 15 and is ≡ 1 (mod 17).",go:{tab:"t4",fn:"setS",a:[255],label:"Compute for 255"}},
+{t:"sylow",ref:"§17, Ex. 21",k:"Theory",q:"Show there is no simple group of order p^r m with m < p.",h:"n_p divides m and is ≡ 1 (mod p), and m < p."},
+{t:"sylow",ref:"§17, Ex. 22",k:"Theory",q:"Prove that every simple group of order at most 20 is cyclic.",h:"Run through the orders. Prime powers have a non-trivial centre; for the others find a normal Sylow subgroup."},
+{t:"sylow",ref:"§17, Ex. 25",k:"Theory",q:"If p ≥ 3 is prime and k ≥ 1, show no group of order 2p^k is simple.",h:"Use Cayley's theorem: an element of order 2 acts as p^k transpositions, an odd number, so the even permutations form a normal subgroup of index 2."},
+{t:"sylow",ref:"§17, Ex. 26",k:"Theory",q:"Show every group of order 5·7·47 is abelian and cyclic.",h:"Count: each of n_5, n_7, n_47 is forced to be 1, so all three Sylow subgroups are normal.",go:{tab:"t4",fn:"setS",a:[1645],label:"Compute for 1645"}},
+{t:"sylow",ref:"§17, Ex. 27, 29",k:"Theory",q:"Prove that no group of order 96 is simple, and that no group of order 160 is simple.",h:"If n_2 is small, let G act on the Sylow 2-subgroups by conjugation. This gives a homomorphism to S_{n_2} whose kernel is a proper non-trivial normal subgroup.",go:{tab:"t4",fn:"setS",a:[96],label:"Compute for 96"}},
+{t:"sylow",ref:"§17, Ex. 28",k:"Theory",q:"Show every group of order 30 contains a subgroup of order 15.",h:"One of the Sylow 3- or 5-subgroups is normal. Take the quotient by it and pull a subgroup back.",go:{tab:"t4",fn:"setS",a:[30],label:"Compute for 30"}},
+{t:"sylow",ref:"§17, Ex. 30",k:"Theory",q:"If a finite group has at most one subgroup of each order dividing |G|, prove it is cyclic.",h:"Each divisor d accounts for at most φ(d) elements of order d. Since Σ φ(d) = |G|, the group has an element of order |G|."},
+{t:"sylow",ref:"§17, Ex. 31",k:"Theory",q:"Let G act on itself by conjugation and derive the class equation |G| = |Z(G)| + n1 + … + nk.",h:"Orbits are conjugacy classes. Fixed points are exactly the centre."},
+{t:"sylow",ref:"§17, Ex. 32–33",k:"Theory",q:"Convince yourself the only simple groups of order less than 60 are cyclic, and show that if every group of order n < 15 is cyclic then n is prime.",h:"For the second part, find a non-cyclic group of every non-prime order below 15 (Z_a × Z_b, D_n, A4, …)."},
+{t:"sylow",ref:"§13, Ex. 36",k:"Theory",q:"Show that a finite group with a non-trivial subgroup of index 2 is not simple.",h:"A subgroup of index 2 is always normal."}
+];
+const PAGEMAP={"8:1": 102, "8:11": 103, "8:35": 104, "8:36": 104, "8:37": 104, "8:39": 105, "8:43": 105, "12:24": 138, "12:31": 138, "12:41": 139, "13:37": 148, "12:1": 137, "12:9": 137, "13:1": 147, "13:22": 148, "13:26": 148, "16:1": 166, "16:2": 166, "16:3": 167, "16:4": 167, "16:5": 167, "16:6": 167, "16:7": 167, "16:8": 167, "16:9": 167, "16:10": 167, "13:42": 149, "14:4": 156, "14:9": 157, "14:29": 158, "14:30": 158, "14:31": 158, "17:9": 173, "17:13": 174, "17:23": 174, "17:24": 174, "18:32": 183, "13:39": 149, "17:1": 173, "17:3": 173, "17:5": 173, "17:7": 173, "17:10": 173, "17:12": 173, "17:14": 174, "17:15": 174, "17:16": 174, "17:18": 174, "17:19": 174, "17:20": 174, "17:21": 174, "17:22": 174, "17:25": 174, "17:26": 174, "17:27": 174, "17:28": 174, "17:30": 174, "17:31": 174, "17:32": 174, "13:36": 148};
+const PDF_OFFSET=18;   // printed page = PDF page minus 18 in the 8th-edition PDF
+function exPage(ref){const m=ref.match(/§(\d+), Ex\. (\d+)/);return m?PAGEMAP[m[1]+":"+m[2]]:null}
+const BOOK_FILE="algebra_book.pdf";   // put the PDF with this name in the same folder as this page
+function openBook(pg){window.open(BOOK_FILE+"#page="+pg,"_blank")}
+const EXT={all:"All topics",hom:"Homomorphisms",iso:"Isomorphism theorems",pgrp:"p-groups",sylow:"Sylow theorems"};
+const exState={t:"all",k:"all",done:new Set()};
+function goTab(id){const b=document.querySelector('.tabs button[data-t="'+id+'"]');if(b)b.click()}
+function renderEx(){
+ const L=EX.map((e,i)=>[e,i]).filter(([e])=>(exState.t=="all"||e.t==exState.t)&&(exState.k=="all"||e.k==exState.k));
+ const box=$("exlist");box.textContent="";
+ L.forEach(([e,i])=>{
+  const c=document.createElement("div");c.className="card ex";
+  const top=document.createElement("div");top.className="row";
+  const mk=(txt,cls)=>{const s=document.createElement("span");s.className="stat "+(cls||"");s.textContent=txt;return s};
+  top.append(mk(e.ref,"good"),mk(e.k),mk(EXT[e.t]));
+  const p=document.createElement("p");p.textContent=e.q;
+  const d=document.createElement("details");const sm=document.createElement("summary");sm.textContent="Hint";
+  const hp=document.createElement("p");hp.textContent=e.h;d.append(sm,hp);
+  const act=document.createElement("div");act.className="row";
+  const lab=document.createElement("label");const cb=document.createElement("input");cb.type="checkbox";cb.checked=exState.done.has(i);
+  cb.onchange=()=>{cb.checked?exState.done.add(i):exState.done.delete(i);$("exdone").textContent="Done: "+exState.done.size+" / "+EX.length};
+  lab.append(cb," Mark as done");act.append(lab);
+  const pg=exPage(e.ref);
+  if(pg){const ob=document.createElement("button");ob.className="chip";ob.textContent="Open in book (PDF p. "+pg+", printed p. "+(pg-PDF_OFFSET)+")";ob.onclick=()=>openBook(pg);act.append(ob)}
+  if(e.go){const b=document.createElement("button");b.className="chip";b.textContent="Try it: "+e.go.label;b.onclick=()=>{goTab(e.go.tab);window[e.go.fn](...e.go.a)};act.append(b)}
+  c.append(top,p,d,act);box.append(c)});
+ $("excount").textContent=L.length+" exercise"+(L.length==1?"":"s")+" shown";
+ $("exdone").textContent="Done: "+exState.done.size+" / "+EX.length;
+}
+$("ext").innerHTML=Object.keys(EXT).map(k=>'<button data-v="'+k+'">'+EXT[k]+'</button>').join("");
+$("exk").innerHTML=[["all","All kinds"],["Compute","Computations"],["Concept","Concepts"],["Theory","Theory"]].map(([k,n])=>'<button data-v="'+k+'">'+n+'</button>').join("");
+function setSeg(id,key){document.querySelectorAll("#"+id+" button").forEach(b=>b.classList.toggle("on",b.dataset.v==exState[key]))}
+document.querySelectorAll("#ext button").forEach(b=>b.onclick=()=>{exState.t=b.dataset.v;setSeg("ext","t");renderEx()});
+document.querySelectorAll("#exk button").forEach(b=>b.onclick=()=>{exState.k=b.dataset.v;setSeg("exk","k");renderEx()});
+setSeg("ext","t");setSeg("exk","k");showCode();renderEx();
+</script>
+</body></html>
